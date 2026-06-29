@@ -1,0 +1,24 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="AutomationSuite">
+
+    <test name="RegressionTests">
+
+        <classes>
+            <class name="tests.Inventory.TC_INV_001_CreatePOFunctionality"/>
+            <class name="tests.Inventory.TC_INV_002_AuthorizePO"/>
+            
+            <class name="tests.Inventory.TC_INV_005_WorkOrderCreation"/>
+            <class name="tests.Inventory.TC_INV_006_SupplierReturnFunctionality"/> 
+            
+            <class name="tests.Inventory.TC_INV_009_AddOpeningBalanceForItem"/>
+            
+            <class name="tests.Inventory.TC_INV_029_ModifyBatchDetails"/>
+
+        </classes>
+
+    </test>
+
+</suite>
+
+
