@@ -108,6 +108,6 @@ public class GRN_Direct_Page {
 		Thread.sleep(1000);		
 		By finalPrint=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_btnPrint']");
 		driver.findElement(finalPrint).click();
-		Thread.sleep(5000);
+		Thread.sleep(4000);
 	}		
 }

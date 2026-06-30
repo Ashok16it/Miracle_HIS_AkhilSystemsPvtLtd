@@ -51,25 +51,7 @@ public class Purchase_Order_Page {
 		el.clear();
 		Thread.sleep(1000);
 		el.sendKeys("dolo");
-		// ................ Experimenting with random medicines-----------
-		/*
-		 * List<WebElement> medicines=driver.findElements(By.
-		 * xpath("//li[contains(@class,'rcbItem  rcbTemplate')]")); Random random=new
-		 * Random(); int ranNum=random.nextInt(6);
-		 * wait.until(ExpectedConditions.visibilityOfAllElements(medicines.get(ranNum)))
-		 * ; Thread.sleep(500); medicines.get(ranNum).click(); Thread.sleep(1000);
-		 * 
-		 * driver.findElement(quantity).sendKeys("100");
-		 * driver.findElement(quantity).sendKeys(Keys.ENTER); Thread.sleep(1000);
-		 * 
-		 * WebElement rateBox= driver.findElement(By.xpath("//input[@id='txtRate']"));
-		 * String currentValue = rateBox.getAttribute("value"); if (currentValue == null
-		 * || currentValue.trim().isEmpty()) { rateBox.sendKeys("30"); }
-		 * 
-		 * WebElement mrpBox= driver.findElement(By.xpath("//input[@id='txtMRP']"));
-		 * String currentmrp = rateBox.getAttribute("value"); if (currentValue == null
-		 * || currentmrp.trim().isEmpty()) { mrpBox.sendKeys("40"); }
-		 */
+		
 //..........................................................	
 		By itemSelect = By.xpath("//*[contains(text(),' DOLO, 1250MG+0.25MCG+45MG, TABL, ABBO')]");
 		 wait.until(ExpectedConditions.visibilityOf(driver.findElement(itemSelect)));
@@ -153,15 +135,13 @@ public class Purchase_Order_Page {
 		js2.executeScript("arguments[0].click();",
 		driver.findElement(authorizedBtn));
     	driver.findElement(authorizedBtn).click();	
-    	Thread.sleep(3000);	
+    	Thread.sleep(2000);	
         By authorizedText=By.xpath("//span[@id='ctl00_ContentPlaceHolder1_lblLabelInformation']");
     	
         wait.until(ExpectedConditions.textToBe(authorizedText, "Authorized"));
     	String actualText=driver.findElement(authorizedText).getText();	
     	System.out.println("Authorisation Text :"+actualText);	
     	
-    	SoftAssert softAssert=new SoftAssert();
-    	softAssert.assertTrue(actualText.contains("Authorized"));
     	System.out.println("Successfully Authorised");
     	//driver.findElement(printNo2).click();
 

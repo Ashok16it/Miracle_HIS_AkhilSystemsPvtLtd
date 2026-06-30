@@ -33,7 +33,6 @@
       </class> <!-- tests_Inventory.Inventory_Patient_issueN_Return.ZcontinuationPatientIssueNReturn -->
       <class name="tests_Inventory.Inventory_Purchase.Z_Combined_Tests_Purchase">
         <methods>
-          <include name="GRN_Against_PO"/>
           <include name="executeTest_GRN_Direct"/>
           <include name="Purchase_Order"/>
           <include name="executeTest"/>

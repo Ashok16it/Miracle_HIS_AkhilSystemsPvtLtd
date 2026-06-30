@@ -1,47 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="Failed suite [AutomationSuite]" guice-stage="DEVELOPMENT">
-  <test thread-count="5" name="RegressionTests(failed)">
+<suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
+  <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="tests_Inventory.Inventory_IssueAndReceipt.ZcontinuationIssueAndReturn">
+      <class name="tests_Registration.TC_New_Registration_Test">
         <methods>
-          <include name="dept_Issue_from_requisition"/>
+          <include name="newRegistration"/>
           <include name="setup"/>
-          <include name="Department_Return"/>
-          <include name="Department_issue"/>
         </methods>
-      </class> <!-- tests_Inventory.Inventory_IssueAndReceipt.ZcontinuationIssueAndReturn -->
-      <class name="tests_Inventory.Inventory_Requisition_And_Approval.Zcontinuation_ReqNApproval">
-        <methods>
-          <include name="setup"/>
-          <include name="PO_Requisition_And_Approval"/>
-          <include name="Department_Requisition_Test"/>
-        </methods>
-      </class> <!-- tests_Inventory.Inventory_Requisition_And_Approval.Zcontinuation_ReqNApproval -->
-      <class name="tests_Inventory.Inventory_Patient_issueN_Return.ZcontinuationPatientIssueNReturn">
-        <methods>
-          <include name="OP_Return_Registered"/>
-          <include name="OP_Sale_Registered_Patient"/>
-          <include name="IPD_Return_ByPatientSearch"/>
-          <include name="IPD_Issue_To_CreatePrescription_For_Ward"/>
-          <include name="IPD_Issue_requestFromWard"/>
-          <include name="setup"/>
-          <include name="OP_Sale_Direct"/>
-          <include name="OP_Return_Direct"/>
-          <include name="IPD_Issue"/>
-        </methods>
-      </class> <!-- tests_Inventory.Inventory_Patient_issueN_Return.ZcontinuationPatientIssueNReturn -->
-      <class name="tests_Inventory.Inventory_Purchase.Z_Combined_Tests_Purchase">
-        <methods>
-          <include name="GRN_Against_PO"/>
-          <include name="executeTest_GRN_Direct"/>
-          <include name="Purchase_Order"/>
-          <include name="executeTest"/>
-          <include name="setup"/>
-          <include name="Work_Order_Test"/>
-          <include name="PO_From_Requisition"/>
-        </methods>
-      </class> <!-- tests_Inventory.Inventory_Purchase.Z_Combined_Tests_Purchase -->
+      </class> <!-- tests_Registration.TC_New_Registration_Test -->
     </classes>
-  </test> <!-- RegressionTests(failed) -->
-</suite> <!-- Failed suite [AutomationSuite] -->
+  </test> <!-- Default test(failed) -->
+</suite> <!-- Failed suite [Default suite] -->

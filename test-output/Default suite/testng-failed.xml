@@ -3,16 +3,12 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="tests_Inventory.Inventory_Patient_issueN_Return.ZcombinedExecutionOfAllTest">
+      <class name="tests_Registration.TC_New_Registration_Test">
         <methods>
-          <include name="IPD_Return_ByPatientSearch"/>
-          <include name="IPD_Issue_To_CreatePrescription_For_Ward"/>
+          <include name="newRegistration"/>
           <include name="setup"/>
-          <include name="OP_Return_Direct"/>
-          <include name="IPD_Issue"/>
-          <include name="IPD_Issue_requestFromWard"/>
         </methods>
-      </class> <!-- tests_Inventory.Inventory_Patient_issueN_Return.ZcombinedExecutionOfAllTest -->
+      </class> <!-- tests_Registration.TC_New_Registration_Test -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

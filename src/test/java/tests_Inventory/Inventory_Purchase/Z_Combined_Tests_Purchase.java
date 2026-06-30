@@ -42,9 +42,7 @@ public class Z_Combined_Tests_Purchase extends BaseTest {
 	}
 	@Test(priority=3)
 	public void executeTest_GRN_Direct() throws InterruptedException {
-		P1_MiracleHIS login=new P1_MiracleHIS(driver);
-		login.login_Inventory_changeStore(jsonData.get("userName").asText(),jsonData.get("password").asText());
-			
+
 		A_MenuBar_Purchase pr=new A_MenuBar_Purchase(driver);
 		pr.GRN_GoodReceiptNotes();
 		
@@ -69,23 +67,18 @@ public class Z_Combined_Tests_Purchase extends BaseTest {
 
 	@Test(priority=5)
 	public void PO_From_Requisition() throws InterruptedException {
-		P1_MiracleHIS login=new P1_MiracleHIS(driver);
-		login.login_Inventory_changeStore(jsonData.get("userName").asText(),jsonData.get("password").asText());
 			
 		A_MenuBar_Purchase pr=new A_MenuBar_Purchase(driver);
 		pr.PO_From_Requisition();
 		
 	    PO_From_Requisition_Page pofr=new PO_From_Requisition_Page(driver);
 	    pofr.fillUpTheForm();
-
 	
 	}	
 	
 	@Test(priority=6)
 	public void executeTest() throws InterruptedException {
-		P1_MiracleHIS login=new P1_MiracleHIS(driver);
-		login.login_Inventory_changeStore(jsonData.get("userName").asText(),jsonData.get("password").asText());
-			
+		
 		A_MenuBar_Purchase pr=new A_MenuBar_Purchase(driver);
 		pr.SupplierReturn();
 		

@@ -19,7 +19,7 @@ public GRN_Against_PO_Page(WebDriver driver) {
 	this.driver=driver;
 }
 	public void fillTheForm_GRNAgainstPO() throws InterruptedException {
-	Thread.sleep(3000); 
+	Thread.sleep(2000); 
 	//::::::::::::::::::::::::::::::::Next Page
 	WebElement poNumLink=driver.findElement(By.xpath("//a[@id='ctl00_ContentPlaceHolder1_lbtnSearchAllPO']"));
     WebDriverWait wait= new WebDriverWait(driver,Duration.ofSeconds(15));
