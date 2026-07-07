@@ -19,7 +19,7 @@ public class A_Appointment_Login {
 
 	By username = By.xpath("//input[@id='txtUserID']");
 	By password = By.xpath("//input[@id='txtPassword']");
-//By loginBtn = By.xpath("//input[@id='btnLogin']");
+    //By loginBtn = By.xpath("//input[@id='btnLogin']");
 	By loginBtn = By.xpath("//input[@id='btnvalid']");
 
 	By menuBtn = By.xpath("//span[contains(@class,'rspPaneTabText')]");

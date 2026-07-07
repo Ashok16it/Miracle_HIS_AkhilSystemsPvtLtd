@@ -1,6 +1,7 @@
 package pages_Appointment;
 
 import java.time.Duration;
+import java.util.List;
 import java.util.Random;
 
 import org.openqa.selenium.By;
@@ -27,13 +28,12 @@ public class Appointment_Page {
 	String oldMonth=driver.findElement(By.xpath("(//td[contains(@align,'center')])[1]")).getText();
 	By calenderArrow=By.xpath("//a[@title='Go to the next month']");
 	driver.findElement(calenderArrow).click();
-	Thread.sleep(500);
+	Thread.sleep(2000);
 	driver.findElement(calenderArrow).click();
 	Thread.sleep(1000);
 	wait.until(d -> !d.findElement(By.xpath("(//td[contains(@align,'center')])[1]")).getText().equals(oldMonth));
 	
-	
-	Thread.sleep(2000);
+	Thread.sleep(1000);
 	By selectDate=By.xpath("//a[contains(text(),'10')]");
 	driver.findElement(selectDate).click();
 	Thread.sleep(2000);
@@ -82,12 +82,17 @@ public class Appointment_Page {
 	By uhidLink=By.xpath("//a[@id='lbtnSearchPatient']");
 	driver.findElement(uhidLink).click();
 	driver.switchTo().defaultContent();
-	Thread.sleep(5000);
+	Thread.sleep(2000);
 	
-    driver.switchTo().frame("RadWindowForNew");
-	WebElement selectLink=driver.findElement(By.xpath("(//a[contains(text(),'Select')])[1]"));
+	 wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("RadWindowForNew")); // Applied Wait for frame to appear
+   //  driver.switchTo().frame("RadWindowForNew");
+	WebElement selectLink=driver.findElement(By.xpath("(//a[contains(normalize-space(),'Select')])[1]"));
 	wait.until(ExpectedConditions.elementToBeClickable(selectLink));
 	selectLink.click();
+  //  List<WebElement> selectLink=driver.findElements(By.xpath("//a[contains(normalize-space(),'Select')]"));
+   // wait.until(ExpectedConditions.visibilityOfAllElements(selectLink));
+    Thread.sleep(500);
+   // selectLink.get(0).click();  
 	driver.switchTo().defaultContent();
 	Thread.sleep(3000);	
 	JavascriptExecutor js = (JavascriptExecutor) driver;

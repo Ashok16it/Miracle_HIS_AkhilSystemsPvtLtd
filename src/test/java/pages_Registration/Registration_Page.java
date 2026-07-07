@@ -11,6 +11,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.asserts.SoftAssert;
 
+import pages_Appointment.Appointment_Page;
+
 public class Registration_Page {
 
 	WebDriver driver;
@@ -26,24 +28,24 @@ public void newRegistration() throws InterruptedException {
 	
 	By mobileNum=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_txtPMobile']");
 	driver.findElement(mobileNum).sendKeys("12345"+random.nextInt(99999));
-	Thread.sleep(500);
+	Thread.sleep(1000);
 	
 	By address=By.xpath("//textarea[@id='ctl00_ContentPlaceHolder1_txtLAddress1']");
 	driver.findElement(address).sendKeys("Connaught Place, New Delhi");
-	Thread.sleep(500);
+	Thread.sleep(1000);
 	
 	By identityTypeBox=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_dropIdentityType_Input']");
 	driver.findElement(identityTypeBox).click();
 	Thread.sleep(1000);
 	By identitySelect=By.xpath("//li[contains(normalize-space(),'ID CARD')]");
 	driver.findElement(identitySelect).click();
-	Thread.sleep(1000);
+	Thread.sleep(2000);
 	By identityNum=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_txtIdentityNumber']");
 	
 	String idNum=String.valueOf(random.nextInt(20000,99999));
 	driver.findElement(identityNum).sendKeys(idNum);
 	driver.findElement(identityNum).sendKeys(Keys.TAB);
-	Thread.sleep(1000);
+	Thread.sleep(2000);
 	
 	WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(10));
 	
@@ -58,9 +60,9 @@ public void newRegistration() throws InterruptedException {
 	//...........................................................................	
 
 	js.executeScript("arguments[0].value='ABCDE1234F';", pan);
-   Thread.sleep(500);
-   pan.sendKeys(Keys.TAB);
-	Thread.sleep(1000);
+    Thread.sleep(1000);
+    pan.sendKeys(Keys.TAB);
+	Thread.sleep(2000);
 	 
 	 By areaBox=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ddlCityArea_Input']");
 	 driver.findElement(areaBox).click();
@@ -128,7 +130,8 @@ public void newRegistration() throws InterruptedException {
 	//...................... For Appointment ................. Ditrectly
 	By appointment= By.xpath("//a[@id='ctl00_ContentPlaceHolder1_btnAppointment']");
 	driver.findElement(appointment).click();
-	
+	Thread.sleep(2000);
+
 	
 }
 	
