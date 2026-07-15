@@ -5,7 +5,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.testng.annotations.Test;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 
 public class fastLogin extends BaseTest{
 	@Test

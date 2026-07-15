@@ -9,7 +9,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 
 public class A_Registration_Login {
 

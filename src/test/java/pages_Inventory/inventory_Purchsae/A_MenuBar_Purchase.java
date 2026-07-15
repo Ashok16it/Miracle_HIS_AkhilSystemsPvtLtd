@@ -18,7 +18,7 @@ public class A_MenuBar_Purchase {
 		
 		By purchaseOrder=By.xpath("//a/span[contains(text(),'Purchase Order')]");
 		driver.findElement(purchaseOrder).click();
-	}
+	}	
 	public void GRN_GoodReceiptNotes() throws InterruptedException {
 		Thread.sleep(2000);
 		Actions action=new Actions(driver);

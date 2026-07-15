@@ -1,8 +1,8 @@
 package tests_Appointment;
 
-import org.testng.annotations.Test;	
+import org.testng.annotations.Test;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 import pages_Appointment.A_Appointment_Login;	
 import pages_Appointment.Appointment_Page;
 import pages_Registration.A_Registration_Login;	
@@ -20,8 +20,8 @@ public class Appointment_Test extends BaseTest {
        ap.fix_The_Date();
 
 	}	
-					
+						
 				
 		
 }	
-			
+				

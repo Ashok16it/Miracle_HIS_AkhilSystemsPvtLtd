@@ -18,8 +18,9 @@ public class A_login_Inventory {
 	// Locators of Login Page.
 		By username = By.xpath("//input[@id='txtUserID']");
 		By password = By.xpath("//input[@id='txtPassword']");
-		By loginBtn = By.xpath("//input[@id='btnLogin']");
-
+	    //By loginBtn = By.xpath("//input[@id='btnLogin']");
+		By loginBtn = By.xpath("//input[@id='btnvalid']");
+		
 		// Login Methods
 
 		public void login(String user, String pass) throws InterruptedException {

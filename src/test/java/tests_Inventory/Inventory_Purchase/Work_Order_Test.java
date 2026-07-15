@@ -3,7 +3,7 @@ package tests_Inventory.Inventory_Purchase;
 import org.openqa.selenium.By;
 import org.testng.annotations.Test;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 import pages_Inventory.inventory_Purchsae.A_MenuBar_Purchase;
 import pages_Inventory.inventory_Purchsae.Purchase_Order_Page;
 import pages_Inventory.inventory_Purchsae.Work_Order_Page;

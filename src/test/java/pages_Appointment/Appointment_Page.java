@@ -17,10 +17,10 @@ public class Appointment_Page {
 	WebDriver driver;
 	public Appointment_Page(WebDriver driver) {
 		this.driver=driver;
-	}
+	}	
 	
 	public void fix_The_Date() throws InterruptedException {	
-	//By increaseMonthArrow=By.xpath("//a[contains(text(),'>')]");
+	//By increaseMonthArrow=By.xpath("//a[contains(text(),'>')]");	
 	//driver.findElement(increaseMonthArrow).click();	
 	Thread.sleep(1000);
 	WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));	
@@ -36,7 +36,7 @@ public class Appointment_Page {
 	Thread.sleep(1000);
 	By selectDate=By.xpath("//a[contains(text(),'10')]");
 	driver.findElement(selectDate).click();
-	Thread.sleep(2000);
+	Thread.sleep(2000);	
 	
 	By specialisation=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ddlSpecilization_Input']");
 	wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(specialisation)));
@@ -49,49 +49,49 @@ public class Appointment_Page {
 	driver.findElement(selectCardio).click();
 	Random random = new Random();	
 	
-	By doctor=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_RadLstDoctor_Input']");
-	wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(doctor)));
-	Thread.sleep(1000);
-	driver.findElement(doctor).click();
+	//By doctor=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_RadLstDoctor_Input']");
+	//wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(doctor)));
+	//Thread.sleep(1000);
+	//driver.findElement(doctor).click();
 	
-	By checkBox=By.xpath("//input[@class='rcbCheckAllItemsCheckBox']");
-	wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(checkBox)));
+	//By checkBox=By.xpath("//input[@class='rcbCheckAllItemsCheckBox']");
+	//wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(checkBox)));
 	//driver.findElement(checkBox).click();
-	Thread.sleep(2000);	
+   //	Thread.sleep(2000);	
 	
 	//By selectDoctor= By.xpath("//input[@class='rcbCheckBox']");
-	//driver.findElement(selectDoctor).click();
-
-	
-	By searchBtn=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_btnRefresh']");
+	//driver.findElement(selectDoctor).click();	
+	//By searchBtn=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_btnRefresh']");
 	//driver.findElement(searchBtn).click();		
 	Thread.sleep(3000);
 	
 	Actions action=new Actions(driver);
 	By selectTime=By.xpath("//div[contains(text(),'08:00 ')]");
 	action.contextClick(driver.findElement(selectTime)).perform();
-
+	Thread.sleep(2000);
 	WebElement selectNewAppointment=driver.findElement(By.xpath("(//a[contains(normalize-space(),'New Appointment')])[1]"));
 	wait.until(ExpectedConditions.elementToBeClickable(selectNewAppointment));
-    Thread.sleep(1000);
     selectNewAppointment.click();
-	Thread.sleep(4000);
+    driver.switchTo().defaultContent();
+	Thread.sleep(5000);
 	
-//..................................... Appointment Page..........................................
+//..................................... Appointment Page........................................
 	driver.switchTo().frame("RadWindowForNew");
 	By uhidLink=By.xpath("//a[@id='lbtnSearchPatient']");
-	driver.findElement(uhidLink).click();
+	
+	driver.findElement(uhidLink).click();	
 	driver.switchTo().defaultContent();
 	Thread.sleep(2000);
 	
 	 wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("RadWindowForNew")); // Applied Wait for frame to appear
-   //  driver.switchTo().frame("RadWindowForNew");
+    driver.switchTo().frame("RadWindowForNew");
 	WebElement selectLink=driver.findElement(By.xpath("(//a[contains(normalize-space(),'Select')])[1]"));
+	                                                    
 	wait.until(ExpectedConditions.elementToBeClickable(selectLink));
 	selectLink.click();
   //  List<WebElement> selectLink=driver.findElements(By.xpath("//a[contains(normalize-space(),'Select')]"));
    // wait.until(ExpectedConditions.visibilityOfAllElements(selectLink));
-    Thread.sleep(500);
+    Thread.sleep(500);	
    // selectLink.get(0).click();  
 	driver.switchTo().defaultContent();
 	Thread.sleep(3000);	

@@ -5,7 +5,7 @@ import org.openqa.selenium.WebElement;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 import pages_Inventory.inventory_Patient_IssueN_Return.A_Menubar_Patient_IssueN_Return;
 import pages_Inventory.inventory_Patient_IssueN_Return.OP_Sale_Registered_Patient_Page;
 import pages_Inventory.inventory_Purchsae.A_MenuBar_Purchase;

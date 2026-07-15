@@ -2,7 +2,7 @@ package tests_Inventory.Inventory;
 
 import org.testng.annotations.Test;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 import pages_Inventory.inventory.P1_LoginPage;
 import pages_Inventory.inventory.P2_DashboardPage;
 

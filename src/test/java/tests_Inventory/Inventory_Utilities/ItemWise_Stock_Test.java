@@ -2,7 +2,7 @@ package tests_Inventory.Inventory_Utilities;
 
 import org.testng.annotations.Test;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 import pages_Inventory.inventory_Utility.A_MenuBar_Utility_Page;
 import pages_Inventory.inventory_Utility.ItemWise_Stock_Page;
 import pages_Inventory.inventory_Utility.Modify_Batch_Details_Page;

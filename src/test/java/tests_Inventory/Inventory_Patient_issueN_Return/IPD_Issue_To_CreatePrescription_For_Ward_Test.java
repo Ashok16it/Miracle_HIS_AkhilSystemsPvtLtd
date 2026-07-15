@@ -2,7 +2,7 @@ package tests_Inventory.Inventory_Patient_issueN_Return;
 
 import org.testng.annotations.Test;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 import pages_Inventory.inventory_Patient_IssueN_Return.IPD_Issue_To_CreatePrescription_For_Ward_Page;
 import pages_Inventory.inventory____Login.P1_MiracleHIS;
 import pages_Inventory.inventory____Login.P2_DashboardPage;

@@ -2,7 +2,7 @@ package tests_Inventory.Inventory_Patient_issueN_Return;
 
 import org.testng.annotations.Test;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 import pages_Inventory.inventory_Patient_IssueN_Return.A_Menubar_Patient_IssueN_Return;
 import pages_Inventory.inventory_Patient_IssueN_Return.IPD_Return_By_PatientSearch_Page;
 import pages_Inventory.inventory____Login.P1_MiracleHIS;

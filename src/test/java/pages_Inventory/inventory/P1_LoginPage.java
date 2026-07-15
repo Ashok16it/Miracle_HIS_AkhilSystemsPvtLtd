@@ -17,7 +17,9 @@ public class P1_LoginPage {
 	// Locators of Login Page.
 	By username = By.xpath("//input[@id='txtUserID']");
 	By password = By.xpath("//input[@id='txtPassword']");
-	By loginBtn = By.xpath("//input[@id='btnLogin']");
+	//By loginBtn = By.xpath("//input[@id='btnLogin']");
+	By loginBtn = By.xpath("//input[@id='btnvalid']");
+
 
 	// Login Methods
 

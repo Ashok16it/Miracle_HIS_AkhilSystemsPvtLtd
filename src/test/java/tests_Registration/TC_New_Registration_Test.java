@@ -2,7 +2,7 @@ package tests_Registration;
 
 import org.testng.annotations.Test;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 import pages_Appointment.Appointment_Page;
 import pages_Registration.A_Registration_Login;
 import pages_Registration.Registration_Page;
@@ -17,11 +17,13 @@ public class TC_New_Registration_Test extends BaseTest{
 
        Registration_Page rp=new Registration_Page(driver);
        rp.newRegistration();
-
+      Thread.sleep(1000);
+    //.......... ................  Appointment Booking after registration........................  
+   
       Appointment_Page apage=new  Appointment_Page(driver)	;
       apage.fix_The_Date();
-	} 		
+	} 			
 		
-						
-}		
-				
+								
+}				
+	

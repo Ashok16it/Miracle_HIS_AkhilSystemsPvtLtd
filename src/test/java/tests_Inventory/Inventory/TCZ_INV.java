@@ -4,7 +4,7 @@ import org.openqa.selenium.By;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 import pages_Inventory.inventory.A_login_Inventory;
 import pages_Inventory.inventory.B15_ChangeStore;
 import pages_Inventory.inventory.B6_Patient_issueAndreturn;
@@ -150,10 +150,10 @@ public void tc_004_creatingGRNAgainstPO() throws InterruptedException {
 
 @Test(priority=11)
 public void TC_020_OPDrugSale() throws InterruptedException {
-	A_login_Inventory alogin=new A_login_Inventory(driver);
-	alogin.login(jsonData.get("userName").asText(),jsonData.get("password").asText());
-	alogin.selectInventory();
-	alogin.selectStore();
+	//A_login_Inventory alogin=new A_login_Inventory(driver);
+	//alogin.login(jsonData.get("userName").asText(),jsonData.get("password").asText());
+	//alogin.selectInventory();
+	//alogin.selectStore();
 	Thread.sleep(2000);
 	B15_ChangeStore cs=new B15_ChangeStore(driver);
 	cs.selectChange_Store();

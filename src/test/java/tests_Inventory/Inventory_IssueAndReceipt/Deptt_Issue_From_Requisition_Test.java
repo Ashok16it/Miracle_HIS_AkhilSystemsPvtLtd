@@ -2,7 +2,7 @@ package tests_Inventory.Inventory_IssueAndReceipt;
 
 import org.testng.annotations.Test;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 import pages_Inventory.inventory_IssueAndReceipt.A_Menubar_IssueN_Receipt;
 import pages_Inventory.inventory_IssueAndReceipt.DepartmentIssue_Page;
 import pages_Inventory.inventory_IssueAndReceipt.Dept_IssueFromRequisitionPage;

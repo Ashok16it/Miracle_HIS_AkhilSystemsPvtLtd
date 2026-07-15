@@ -2,7 +2,7 @@ package tests_Inventory.Inventory_Quotation;
 
 import org.testng.annotations.Test;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 import pages_Inventory.inventory_Purchsae.A_MenuBar_Purchase;
 import pages_Inventory.inventory_Quotation.A_Menubar_Quotation;
 import pages_Inventory.inventory_Quotation.Request_For_Quotation_Page;

@@ -2,7 +2,7 @@ package tests_Inventory.Inventory_Consignment_Details;
 
 import org.testng.annotations.Test;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 import pages_Inventory.inventory_Consignment_Details.A_Menubar_Consignment_Deatils;
 import pages_Inventory.inventory_Consignment_Details.Raise_PO_GRN_IPissue_Page;
 import pages_Inventory.inventory____Login.P1_MiracleHIS;

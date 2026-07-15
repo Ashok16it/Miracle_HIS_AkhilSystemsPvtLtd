@@ -5,7 +5,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 
 public class B2_QuotaionLink extends BaseTest {
 

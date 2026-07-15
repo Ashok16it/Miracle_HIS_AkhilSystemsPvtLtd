@@ -3,7 +3,7 @@ package tests_Inventory.Inventory_Requisition_And_Approval;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 import pages_Inventory.inventory_Quotation.Request_For_Quotation_Page;
 import pages_Inventory.inventory_Requisition_And_Approval.A_Menubar_RequistionAndApproval;
 import pages_Inventory.inventory_Requisition_And_Approval.Department_Requisition_Page;

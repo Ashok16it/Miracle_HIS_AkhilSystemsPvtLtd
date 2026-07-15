@@ -2,7 +2,7 @@ package tests_Inventory.Inventory;
 
 import org.testng.annotations.Test;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 
 public class TC_INV_012_QuotationComparison extends BaseTest {
 

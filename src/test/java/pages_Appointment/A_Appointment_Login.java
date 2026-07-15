@@ -18,7 +18,7 @@ public class A_Appointment_Login {
 	}
 
 	By username = By.xpath("//input[@id='txtUserID']");
-	By password = By.xpath("//input[@id='txtPassword']");
+	By password = By.xpath("//input[@id='txtPassword']");	
     //By loginBtn = By.xpath("//input[@id='btnLogin']");
 	By loginBtn = By.xpath("//input[@id='btnvalid']");
 
@@ -29,7 +29,7 @@ public class A_Appointment_Login {
 
 	public void login_Appointment(String user, String pass) throws InterruptedException {
 		driver.findElement(username).click();
-		driver.findElement(username).sendKeys(user);
+		driver.findElement(username).sendKeys(user);	
 		Thread.sleep(1000);
 
 		driver.findElement(password).click();
@@ -52,4 +52,4 @@ public class A_Appointment_Login {
 		Thread.sleep(500);
 	}
 
-}
+}		

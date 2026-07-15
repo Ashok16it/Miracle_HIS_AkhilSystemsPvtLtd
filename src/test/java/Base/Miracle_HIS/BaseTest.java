@@ -1,4 +1,4 @@
-package Base.Inventory;
+package Base.Miracle_HIS;
 
 import java.io.File;
 import java.io.IOException;

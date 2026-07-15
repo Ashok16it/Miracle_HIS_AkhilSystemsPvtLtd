@@ -8,6 +8,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.asserts.SoftAssert;
 
@@ -17,17 +18,18 @@ public class Registration_Page {
 
 	WebDriver driver;
 	
-	public Registration_Page(WebDriver driver) {
+	public Registration_Page(WebDriver driver) {	
 		this.driver=driver;
 	}
 public void newRegistration() throws InterruptedException {
 	Thread.sleep(2000);
 	By firstName=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_txtFname']");
 	Random random=new Random();
-	driver.findElement(firstName).sendKeys("XYZAK"+random.nextInt(99999));Thread.sleep(500);
+	driver.findElement(firstName).sendKeys("AK ByAutomation"+random.nextInt(99999));Thread.sleep(500);
 	
 	By mobileNum=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_txtPMobile']");
-	driver.findElement(mobileNum).sendKeys("12345"+random.nextInt(99999));
+	driver.findElement(mobileNum).sendKeys("12345"+random.nextInt(10000, 99999));
+	//driver.findElement(mobileNum).sendKeys("12345"+random.nextInt(99999));
 	Thread.sleep(1000);
 	
 	By address=By.xpath("//textarea[@id='ctl00_ContentPlaceHolder1_txtLAddress1']");
@@ -37,17 +39,17 @@ public void newRegistration() throws InterruptedException {
 	By identityTypeBox=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_dropIdentityType_Input']");
 	driver.findElement(identityTypeBox).click();
 	Thread.sleep(1000);
-	By identitySelect=By.xpath("//li[contains(normalize-space(),'ID CARD')]");
+	By identitySelect=By.xpath("//li[contains(normalize-space(),'LICENSE NO')]");
 	driver.findElement(identitySelect).click();
-	Thread.sleep(2000);
-	By identityNum=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_txtIdentityNumber']");
+	Thread.sleep(3000);
+    String idNum=String.valueOf(random.nextInt(20000,99999));	
+	WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));
 	
-	String idNum=String.valueOf(random.nextInt(20000,99999));
+	By identityNum=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_txtIdentityNumber']");
+	//wait.until(ExpectedConditions.elementToBeClickable(identityNum));
 	driver.findElement(identityNum).sendKeys(idNum);
 	driver.findElement(identityNum).sendKeys(Keys.TAB);
-	Thread.sleep(2000);
-	
-	WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(10));
+	Thread.sleep(3000);	
 	
 	WebElement pan = driver.findElement(By.id("ctl00_ContentPlaceHolder1_txtPANno"));	
 	JavascriptExecutor js = (JavascriptExecutor) driver;
@@ -64,7 +66,7 @@ public void newRegistration() throws InterruptedException {
     pan.sendKeys(Keys.TAB);
 	Thread.sleep(2000);
 	 
-	 By areaBox=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ddlCityArea_Input']");
+	 By areaBox=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ddlCityArea_Input']");	
 	 driver.findElement(areaBox).click();
      Thread.sleep(1000);
 	 
@@ -131,7 +133,7 @@ public void newRegistration() throws InterruptedException {
 	By appointment= By.xpath("//a[@id='ctl00_ContentPlaceHolder1_btnAppointment']");
 	driver.findElement(appointment).click();
 	Thread.sleep(2000);
-
+    driver.switchTo().frame("RadWindowForNew");
 	
 }
 	

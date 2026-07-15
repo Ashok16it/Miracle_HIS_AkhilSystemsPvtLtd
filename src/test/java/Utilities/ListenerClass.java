@@ -9,7 +9,7 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
-import Base.Inventory.BaseTest;
+import Base.Miracle_HIS.BaseTest;
 
 public class ListenerClass extends BaseTest implements ITestListener{
 
