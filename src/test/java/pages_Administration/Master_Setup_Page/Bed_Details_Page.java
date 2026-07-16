@@ -50,7 +50,7 @@ public void create_New_Bed() throws InterruptedException{
 	driver.findElement(selectBedCategory).click();
 	Thread.sleep(1000);
 	
-	Random random=new Random();
+	Random random=new Random();	
 	int num=random.nextInt(100,999);
 	By bedNumber=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_txtBedno']");
 	driver.findElement(bedNumber).sendKeys("AK_AutoX"+String.valueOf(num));

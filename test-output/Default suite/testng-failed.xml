@@ -3,12 +3,14 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="tests_Administration.Master_Setup_Test.Bed_Details_Test">
+      <class name="tests_Billing.Z_combinedTesting">
         <methods>
+          <include name="appointment"/>
           <include name="setup"/>
-          <include name="create_Bed_Test"/>
+          <include name="advance_collection"/>
+          <include name="op_Billing"/>
         </methods>
-      </class> <!-- tests_Administration.Master_Setup_Test.Bed_Details_Test -->
+      </class> <!-- tests_Billing.Z_combinedTesting -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

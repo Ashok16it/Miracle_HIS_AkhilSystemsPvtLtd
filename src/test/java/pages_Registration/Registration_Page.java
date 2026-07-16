@@ -16,10 +16,10 @@ import pages_Appointment.Appointment_Page;
 
 public class Registration_Page {
 
-	WebDriver driver;
+	WebDriver driver;	
 	
 	public Registration_Page(WebDriver driver) {	
-		this.driver=driver;
+		this.driver=driver;	
 	}
 public void newRegistration() throws InterruptedException {
 	Thread.sleep(2000);
@@ -28,7 +28,7 @@ public void newRegistration() throws InterruptedException {
 	driver.findElement(firstName).sendKeys("AK ByAutomation"+random.nextInt(99999));Thread.sleep(500);
 	
 	By mobileNum=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_txtPMobile']");
-	driver.findElement(mobileNum).sendKeys("12345"+random.nextInt(10000, 99999));
+	driver.findElement(mobileNum).sendKeys("12345"+random.nextInt(10000, 99999));	
 	//driver.findElement(mobileNum).sendKeys("12345"+random.nextInt(99999));
 	Thread.sleep(1000);
 	
@@ -43,12 +43,11 @@ public void newRegistration() throws InterruptedException {
 	driver.findElement(identitySelect).click();
 	Thread.sleep(3000);
     String idNum=String.valueOf(random.nextInt(20000,99999));	
-	WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));
+	WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));	
 	
 	By identityNum=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_txtIdentityNumber']");
 	//wait.until(ExpectedConditions.elementToBeClickable(identityNum));
 	driver.findElement(identityNum).sendKeys(idNum);
-	driver.findElement(identityNum).sendKeys(Keys.TAB);
 	Thread.sleep(3000);	
 	
 	WebElement pan = driver.findElement(By.id("ctl00_ContentPlaceHolder1_txtPANno"));	
@@ -124,16 +123,19 @@ public void newRegistration() throws InterruptedException {
 	SoftAssert softAssert=new SoftAssert();
 	softAssert.assertTrue(savedText.contains("Saved"));
 	System.out.println("Thank You");
-	Thread.sleep(2000);
+	Thread.sleep(3000);
 	//By printBtn=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_btnprint']");
 	//driver.findElement(printBtn).click();
 	//Thread.sleep(3000);
 	
+	By cancelBtn=By.xpath("//a[@id='ctl00_ContentPlaceHolder1_btnCancel']");
+	driver.findElement(cancelBtn).click();	
 	//...................... For Appointment ................. Ditrectly
 	By appointment= By.xpath("//a[@id='ctl00_ContentPlaceHolder1_btnAppointment']");
-	driver.findElement(appointment).click();
-	Thread.sleep(2000);
-    driver.switchTo().frame("RadWindowForNew");
+	//driver.findElement(appointment).click();
+	//Thread.sleep(2000);
+   // driver.switchTo().frame("RadWindowForNew");
+	//............................................................	
 	
 }
 	

@@ -17,7 +17,6 @@ public class Bed_Status_Test extends BaseTest{
 		Bed_Status_Page asp=new Bed_Status_Page(driver);
 		asp.bedBooking();
 		
-	}	
-	
-	
-}
+	}			
+}	
+		

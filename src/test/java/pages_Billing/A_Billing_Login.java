@@ -31,7 +31,7 @@ public class A_Billing_Login {
 		driver.findElement(username).click();
 		driver.findElement(username).sendKeys(user);	
 		Thread.sleep(1000);
-
+		
 		driver.findElement(password).click();
 		driver.findElement(password).sendKeys(pass);
 		Thread.sleep(1000);
@@ -51,5 +51,12 @@ public class A_Billing_Login {
 		driver.findElement(billing).click();
 		Thread.sleep(500);
 	}
+public void menu_Billing() throws InterruptedException {
+	driver.findElement(menuBtn).click();
+	Thread.sleep(500);
+	wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(billing)));
+	driver.findElement(billing).click();
+	Thread.sleep(500);
+}
 	
 }

@@ -51,5 +51,11 @@ public class A_Appointment_Login {
 		driver.findElement(appointment).click();
 		Thread.sleep(500);
 	}
-
+	public void menu_Appointment() throws InterruptedException {
+		driver.findElement(menuBtn).click();
+		Thread.sleep(500);
+		wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(appointment)));
+		driver.findElement(appointment).click();
+		Thread.sleep(500);
+	}
 }		
