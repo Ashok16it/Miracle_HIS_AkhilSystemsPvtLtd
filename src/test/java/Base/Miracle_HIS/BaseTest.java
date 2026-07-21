@@ -23,8 +23,7 @@ public class BaseTest {
 
 	@BeforeSuite 
 	public void setup() throws InterruptedException {	
-       
-	    
+           
 		WebDriverManager.chromedriver().setup();
 		File fileInventory = new File("src\\test\\resources\\config.json");
 		ObjectMapper mapper = new ObjectMapper();

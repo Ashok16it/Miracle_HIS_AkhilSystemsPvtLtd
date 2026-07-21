@@ -1,10 +1,6 @@
 package tests_Billing;
 
-import java.time.Duration;
-
 import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
 import Base.Miracle_HIS.BaseTest;
@@ -12,10 +8,12 @@ import pages_Appointment.A_Appointment_Login;
 import pages_Appointment.Appointment_Page;
 import pages_Billing.A_Billing_Login;
 import pages_Billing.Advance_Collection_Page;
+import pages_Billing.IP_Billing_Page;
 import pages_Billing.OP_Billing_Page;
-import pages_Billing.Refund_Page;
 import pages_Registration.A_Registration_Login;
 import pages_Registration.Registration_Page;
+import pages_Ward_Management.A_Login_Ward.A_Login_WardManagement_Page;
+import pages_Ward_Management.Ward_Details.Acknowledge_Patient_Page;
 
 public class Z_combinedTesting extends BaseTest{	
 
@@ -31,14 +29,14 @@ public class Z_combinedTesting extends BaseTest{
 	      Thread.sleep(1000);
 	   
 		}
-		@Test(priority=2)
-		public void appointment() throws InterruptedException {
+		@Test(priority=2)	
+		public void appointment() throws InterruptedException {	
 	      A_Appointment_Login aal=new A_Appointment_Login(driver);
 	      aal.menu_Appointment();
 	      Thread.sleep(2000);
 	      Appointment_Page apage=new  Appointment_Page(driver)	;	
 	      apage.fix_The_Date();
-	      
+	      	
 		}
 		
 	    @Test(priority=3)
@@ -62,8 +60,23 @@ public class Z_combinedTesting extends BaseTest{
 			OP_Billing_Page opbp=new OP_Billing_Page(driver);
 			opbp.fillTheForm_OPBilling();
 		}
-									
+		@Test(priority=5)
+		public void ip_Billing() throws InterruptedException {
+			A_Billing_Login abl=new A_Billing_Login(driver);
+			abl.menu_Billing();	
+			IP_Billing_Page ipbp=new IP_Billing_Page(driver);
+			ipbp.fillTheForm_IPBilling();
+		}
 	
-	
+	  @Test(priority=6) 
+	  public void patient_Acknowledge_In_WardManagement() throws InterruptedException {
+		  A_Login_WardManagement_Page lwm=new A_Login_WardManagement_Page(driver);
+		  lwm.login_Management_From_Menu();
+		  
+		  Acknowledge_Patient_Page ap=new Acknowledge_Patient_Page(driver);
+		  ap.executeTest_Acknowledge();
+			
+			
+	  }
 	
 }

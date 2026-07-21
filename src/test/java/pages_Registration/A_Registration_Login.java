@@ -16,7 +16,7 @@ public class A_Registration_Login {
 	WebDriver driver;
 	
 	public A_Registration_Login(WebDriver driver) {
-		this.driver=driver;
+		this.driver=driver;	
 	}
 	
 	By username = By.xpath("//input[@id='txtUserID']");

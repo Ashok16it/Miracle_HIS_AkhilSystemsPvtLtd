@@ -48,7 +48,7 @@ public void newRegistration() throws InterruptedException {
 	By identityNum=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_txtIdentityNumber']");
 	//wait.until(ExpectedConditions.elementToBeClickable(identityNum));
 	driver.findElement(identityNum).sendKeys(idNum);
-	Thread.sleep(3000);	
+	Thread.sleep(4000);	
 	
 	WebElement pan = driver.findElement(By.id("ctl00_ContentPlaceHolder1_txtPANno"));	
 	JavascriptExecutor js = (JavascriptExecutor) driver;
@@ -63,7 +63,7 @@ public void newRegistration() throws InterruptedException {
 	js.executeScript("arguments[0].value='ABCDE1234F';", pan);
     Thread.sleep(1000);
     pan.sendKeys(Keys.TAB);
-	Thread.sleep(2000);
+	Thread.sleep(3000);
 	 
 	 By areaBox=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ddlCityArea_Input']");	
 	 driver.findElement(areaBox).click();

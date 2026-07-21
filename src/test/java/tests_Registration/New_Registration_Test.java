@@ -30,7 +30,7 @@ public class New_Registration_Test extends BaseTest{
       Thread.sleep(1000);
     //.......... ................  Appointment Booking after registration........................  
       A_Appointment_Login aal=new A_Appointment_Login(driver);
-      aal.menu_Appointment();
+      aal.menu_Appointment();	
       Thread.sleep(2000);
       Appointment_Page apage=new  Appointment_Page(driver)	;	
       apage.fix_The_Date();

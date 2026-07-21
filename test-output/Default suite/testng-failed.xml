@@ -5,9 +5,9 @@
     <classes>
       <class name="tests_Billing.Z_combinedTesting">
         <methods>
-          <include name="appointment"/>
+          <include name="ip_Billing"/>
+          <include name="patient_Acknowledge_In_WardManagement"/>
           <include name="setup"/>
-          <include name="advance_collection"/>
           <include name="op_Billing"/>
         </methods>
       </class> <!-- tests_Billing.Z_combinedTesting -->
