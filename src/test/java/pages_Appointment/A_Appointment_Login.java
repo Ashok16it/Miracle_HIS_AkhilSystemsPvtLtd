@@ -15,7 +15,7 @@ public class A_Appointment_Login {
 
 	public A_Appointment_Login(WebDriver driver) {
 		this.driver = driver;
-	}
+	}	
 
 	By username = By.xpath("//input[@id='txtUserID']");
 	By password = By.xpath("//input[@id='txtPassword']");	
@@ -33,7 +33,7 @@ public class A_Appointment_Login {
 		Thread.sleep(1000);
 
 		driver.findElement(password).click();
-		driver.findElement(password).sendKeys(pass);
+		driver.findElement(password).sendKeys(pass);	
 		Thread.sleep(1000);
 
 		driver.findElement(password).sendKeys(Keys.ENTER);
@@ -48,6 +48,7 @@ public class A_Appointment_Login {
 		driver.findElement(menuBtn).click();
 		Thread.sleep(500);
 		wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(appointment)));
+		
 		driver.findElement(appointment).click();
 		Thread.sleep(500);
 	}

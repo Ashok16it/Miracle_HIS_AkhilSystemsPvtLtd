@@ -1,30 +1,30 @@
-package tests_Billing;
+	package tests_Billing;
 
 import org.openqa.selenium.By;
 import org.testng.annotations.Test;
 
 import Base.Miracle_HIS.BaseTest;
 import pages_Appointment.A_Appointment_Login;
-import pages_Appointment.Appointment_Page;
+import pages_Appointment.Appointment_UHID_Page;
 import pages_Billing.A_Billing_Login;
 import pages_Billing.Advance_Collection_Page;
 import pages_Billing.IP_Billing_Page;
 import pages_Billing.OP_Billing_Page;
 import pages_Registration.A_Registration_Login;
-import pages_Registration.Registration_Page;
+import pages_Registration.New_Registration_Page;
 import pages_Ward_Management.A_Login_Ward.A_Login_WardManagement_Page;
 import pages_Ward_Management.Ward_Details.Acknowledge_Patient_Page;
 
 public class Z_combinedTesting extends BaseTest{	
 
-	@Test(priority=1)
+	@Test(priority=1)	
 	public void registration_of_Patient() throws InterruptedException {
 
 			
 			A_Registration_Login arl=new A_Registration_Login(driver);
 			arl.login_Registration(jsonData.get("userName").asText(),jsonData.get("password").asText());
 
-	       Registration_Page rp=new Registration_Page(driver);
+	       New_Registration_Page rp=new New_Registration_Page(driver);
 	       rp.newRegistration();	
 	      Thread.sleep(1000);
 	   
@@ -34,8 +34,8 @@ public class Z_combinedTesting extends BaseTest{
 	      A_Appointment_Login aal=new A_Appointment_Login(driver);
 	      aal.menu_Appointment();
 	      Thread.sleep(2000);
-	      Appointment_Page apage=new  Appointment_Page(driver)	;	
-	      apage.fix_The_Date();
+	      Appointment_UHID_Page apage=new  Appointment_UHID_Page(driver)	;	
+	      apage.appointmentWith_UHID();
 	      	
 		}
 		

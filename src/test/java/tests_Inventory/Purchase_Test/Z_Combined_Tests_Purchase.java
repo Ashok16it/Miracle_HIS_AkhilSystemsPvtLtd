@@ -1,0 +1,89 @@
+package tests_Inventory.Purchase_Test;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.testng.annotations.Listeners;
+import org.testng.annotations.Test;
+
+import Base.Miracle_HIS.BaseTest;
+import pages_Inventory.Login__Inventory.P1_MiracleHIS;
+import pages_Inventory.Login__Inventory.P2_DashboardPage;
+import pages_Inventory.Patient_IssueN_Return_Page.A_Menubar_Patient_IssueN_Return;
+import pages_Inventory.Patient_IssueN_Return_Page.OP_Sale_Registered_Patient_Page;
+import pages_Inventory.Purchsae_Page.A_MenuBar_Purchase;
+import pages_Inventory.Purchsae_Page.GRN_Against_PO_Page;
+import pages_Inventory.Purchsae_Page.GRN_Direct_Page;
+import pages_Inventory.Purchsae_Page.PO_From_Requisition_Page;
+import pages_Inventory.Purchsae_Page.Purchase_Order_Page;
+import pages_Inventory.Purchsae_Page.Supplier_Return_Page;
+import pages_Inventory.Purchsae_Page.Work_Order_Page;
+@Listeners(Utilities.ListenerClass.class)
+public class Z_Combined_Tests_Purchase extends BaseTest {
+
+	@Test(priority=1)
+	public void Purchase_Order() throws InterruptedException {
+		P1_MiracleHIS login=new P1_MiracleHIS(driver);
+		login.login_Inventory_changeStore(jsonData.get("userName").asText(),jsonData.get("password").asText());
+			
+		A_MenuBar_Purchase pr=new A_MenuBar_Purchase(driver);
+		pr.purchase_Order();
+		
+	    Purchase_Order_Page pop=new Purchase_Order_Page(driver);
+	    pop.fillTheForm();
+	}	
+	
+	@Test(priority=2)
+	public void GRN_Against_PO() throws InterruptedException {
+		A_MenuBar_Purchase pr=new A_MenuBar_Purchase(driver);
+		pr.GRN_GoodReceiptNotes();
+				
+	   GRN_Against_PO_Page gapp=new GRN_Against_PO_Page(driver);
+	   gapp.fillTheForm_GRNAgainstPO();				
+	}
+	@Test(priority=3)
+	public void executeTest_GRN_Direct() throws InterruptedException {
+
+		A_MenuBar_Purchase pr=new A_MenuBar_Purchase(driver);
+		pr.GRN_GoodReceiptNotes();
+		
+		GRN_Direct_Page cgrn=new GRN_Direct_Page(driver);
+		cgrn.fillTheForm();		
+	}	
+		
+	@Test(priority=4)
+	public void Work_Order_Test() throws InterruptedException {
+		
+		A_MenuBar_Purchase pr=new A_MenuBar_Purchase(driver);
+		pr.WorkOrder();
+		
+	    Work_Order_Page wop=new Work_Order_Page(driver);
+	    wop.createWorkOrderForm();
+	    
+	    By closePrint=By.xpath("//a[contains(@title,'Close')]");
+	    driver.findElement(closePrint).click();
+	    Thread.sleep(1000);
+	    
+	}	
+
+	@Test(priority=5)
+	public void PO_From_Requisition() throws InterruptedException {
+			
+		A_MenuBar_Purchase pr=new A_MenuBar_Purchase(driver);
+		pr.PO_From_Requisition();
+		
+	    PO_From_Requisition_Page pofr=new PO_From_Requisition_Page(driver);
+	    pofr.fillUpTheForm();
+	
+	}	
+	
+	@Test(priority=6)
+	public void executeTest() throws InterruptedException {
+		
+		A_MenuBar_Purchase pr=new A_MenuBar_Purchase(driver);
+		pr.SupplierReturn();
+		
+	   Supplier_Return_Page srp=new Supplier_Return_Page(driver);
+	   srp.supplierReturnForm();
+	}	
+	
+}

@@ -21,7 +21,7 @@ public class IP_Billing_Page {
  public void fillTheForm_IPBilling() throws InterruptedException {
 	 Thread.sleep(2000);
 		By ipBilling=By.xpath("(//a[contains(normalize-space(),'IP Billing')])[2]");
-		driver.findElement(ipBilling).click();
+		driver.findElement(ipBilling).click();	
 		
 		By binocular=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ibtnFind']");
 		driver.findElement(binocular).click();
@@ -158,7 +158,7 @@ public class IP_Billing_Page {
 	   driver.findElement(OTChargesBox).sendKeys(Keys.TAB); 
 	   Thread.sleep(1000);
 	   js.executeScript("window.scrollBy(0,-500);");
-	   Thread.sleep(1000);
+	   Thread.sleep(2000);
 	   
 	   By saveBtnSurgery=By.xpath("//input[@id='btnProceed']");
 	   driver.findElement(saveBtnSurgery).click();
@@ -178,7 +178,7 @@ public class IP_Billing_Page {
 	   
 	   By closeBtnService=By.xpath("//input[@id='btnClose']");
 	   driver.findElement(closeBtnService).click();
-	   
+	   	
 	   
 	   	
 	    

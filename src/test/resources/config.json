@@ -1,5 +1,5 @@
 {
-	"baseUrl":"http://10.0.7.7:862/Login.aspx",
+	"baseUrl":"http://10.0.8.169:600/LoginNova.aspx",
 	"userName":"Admin",
-	"password":"Admin@123"
+	"password":"1"
 }

@@ -16,19 +16,19 @@ public class A_Registration_Login {
 	WebDriver driver;
 	
 	public A_Registration_Login(WebDriver driver) {
-		this.driver=driver;	
+		this.driver = driver;
 	}
-	
+
 	By username = By.xpath("//input[@id='txtUserID']");
 	By password = By.xpath("//input[@id='txtPassword']");
-	//By loginBtn = By.xpath("//input[@id='btnLogin']");
-	By loginBtn=By.xpath("//input[@id='btnvalid']");
-	
+	// By loginBtn = By.xpath("//input[@id='btnLogin']");
+	By loginBtn = By.xpath("//input[@id='btnvalid']");
+
 	By menuBtn = By.xpath("//span[contains(@class,'rspPaneTabText')]");
-	By registrationOptoion=By.xpath("//a[contains(normalize-space(),'Registration')]");
-		
-	WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(15));
-	
+	By registrationOptoion = By.xpath("//a[contains(normalize-space(),'Registration')]");
+
+	WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
 	public void login_Registration(String user, String pass) throws InterruptedException {
 		driver.findElement(username).click();
 		driver.findElement(username).sendKeys(user);
@@ -37,7 +37,7 @@ public class A_Registration_Login {
 		driver.findElement(password).click();
 		driver.findElement(password).sendKeys(pass);
 		Thread.sleep(1000);
-		
+
 		driver.findElement(password).sendKeys(Keys.ENTER);
 		Thread.sleep(2000);
 
@@ -45,14 +45,17 @@ public class A_Registration_Login {
 		jsL.executeScript("window.scrollBy(0,300)");
 		Thread.sleep(1000);
 		driver.findElement(loginBtn).click();
-	//.................................Select Registration.........................................
-
-			driver.findElement(menuBtn).click();
-			Thread.sleep(500);
-		    wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(registrationOptoion)));
-			driver.findElement(registrationOptoion).click();
-			Thread.sleep(500);	
+		// .................................Select
+		// Registration.........................................
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+		wait.until(ExpectedConditions.elementToBeClickable(menuBtn));
+		
+		Thread.sleep(1000);
+		driver.findElement(menuBtn).click();
+		Thread.sleep(500);
+		wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(registrationOptoion)));
+		driver.findElement(registrationOptoion).click();
+		Thread.sleep(500);
 	}
 
-	
 }

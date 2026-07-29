@@ -15,7 +15,7 @@ public class A_Billing_Login {
 
 	public A_Billing_Login(WebDriver driver) {
 		this.driver = driver;
-	}
+	}	
 
 	By username = By.xpath("//input[@id='txtUserID']");
 	By password = By.xpath("//input[@id='txtPassword']");

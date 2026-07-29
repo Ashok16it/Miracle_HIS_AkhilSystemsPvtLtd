@@ -16,8 +16,6 @@ public class OP_Billing_Test extends BaseTest {
 		OP_Billing_Page opbp=new OP_Billing_Page(driver);
 		opbp.fillTheForm_OPBilling();
 	}
-	
-	
-	
+			
 }			
-						
+					
