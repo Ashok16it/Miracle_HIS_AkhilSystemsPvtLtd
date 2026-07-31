@@ -1,0 +1,184 @@
+package pages_Billing.OP_BillingS_Page;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.Random;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class For_InvestigationsOnly_Page {
+
+	WebDriver driver;
+
+	public For_InvestigationsOnly_Page(WebDriver driver) {
+		this.driver = driver;
+	}
+
+	public void addInvestigations() throws InterruptedException {
+
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+
+		Thread.sleep(2000);
+		By opBillingHead = By.xpath("(//a[contains(normalize-space(),'OP Billing')])[2]");
+		driver.findElement(opBillingHead).click();
+
+		By UHIDLink = By.xpath("//a[@id='ctl00_ContentPlaceHolder1_lbtnSearchPatient']");
+		driver.findElement(UHIDLink).click();
+
+		driver.switchTo().frame("RadWindow1");// Frame 1.
+		By selectLink = By.xpath("(//a[contains(normalize-space(),'Select')])[1]");
+		driver.findElement(selectLink).click();
+		driver.switchTo().defaultContent(); // Default Frame
+
+		// .......................... Adding Services.............................
+		Thread.sleep(4000);
+		By patientName = By.xpath("//span[contains(@id,'_patientQV_lbl_PatientName')]");
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20)); // Waiting to get input fetched from
+																				// system.
+		wait.until(d -> !d.findElement(patientName).getText().trim().isEmpty());
+		Thread.sleep(1000);
+
+		// .............................ADD Investigations ...........
+		By addInvestigation = By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ibtnAddInvService']");
+		driver.findElement(addInvestigation).click();
+		// Wait for page load
+		wait.until(webDriver -> ((JavascriptExecutor) webDriver).executeScript("return document.readyState")
+				.equals("complete"));
+		Thread.sleep(4000);
+		// Switch to frame when it is available
+		wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("RadWindow1")); // Frame1
+
+		// .....................InvestigationAddition Through Search...................
+		for (int i = 3; i <= 5; i++) {
+			driver.findElement(By.xpath("//input[contains(@id,'_ddlService_Input')]")).sendKeys("%%%");// Service Box
+			Thread.sleep(3000);
+
+			List<WebElement> servicesList = driver
+					.findElements(By.xpath("//li[contains(@class,'rcbItem  rcbTemplate')]"));
+			servicesList.get(i).click();
+			Thread.sleep(2000);
+			driver.findElement(By.xpath("//input[contains(@id,'ctl00_ContentPlaceHolder1_cmdAddtoGrid')]")).click();// Add
+																													// Btn.
+			Thread.sleep(4000);
+		}
+		/*
+		 * // investigation Addition direct............................
+		 * driver.findElement(By.xpath("//input[contains(@id,'_ddlDepartment_Input')]"))
+		 * .click();// Department Box Thread.sleep(1000);
+		 * driver.findElement(By.xpath("//li[normalize-space()='ANESTHESIOLOGY']")).
+		 * click();// Select Deptt. Thread.sleep(2000); driver.findElement(By.xpath(
+		 * "//input[contains(@id,'_ddlSubDepartment_Input')]")).click();//
+		 * Sub-department. Thread.sleep(1000);
+		 * driver.findElement(By.xpath("//li[contains(text(),'ANAESTHESIA PROCEDURES')]"
+		 * )).click();// Select sub-deptt Thread.sleep(1000);
+		 * 
+		 * for (int i = 3; i <= 4; i++) { List<WebElement> investigationsLinks =
+		 * driver.findElements(By.xpath("//a[contains(@id,'_ibtnAddToList')]"));
+		 * System.out.println("Total Number Of Investigation Available is:" +
+		 * investigationsLinks.size()); investigationsLinks.get(i).click();
+		 * Thread.sleep(3000); }
+		 */
+
+		// ...................................
+		By proceed = By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ibtnSave']");
+		driver.findElement(proceed).click();
+		driver.switchTo().defaultContent();
+//....................Back To OP Invoice Page..................
+		wait.until(webDriver -> ((JavascriptExecutor) webDriver).executeScript("return document.readyState")
+				.equals("complete"));
+		Thread.sleep(5000);
+//................... Add Doctor consultations Visit.........................	
+
+//.............................Apply Discount...................................	
+		driver.switchTo().defaultContent(); // Default Frame
+		By addDiscountIcon = By.xpath("//input[contains(@id,'_ibtnAddDisc')]");// Add Discount
+		wait.until(ExpectedConditions.elementToBeClickable(addDiscountIcon));
+		Thread.sleep(5000);
+		driver.findElement(addDiscountIcon).click();
+		Thread.sleep(3000);
+		driver.switchTo().frame("RadWindow1"); // Frame Changed
+		driver.findElement(By.xpath("//input[@id='ddlAuthorisedBy_Input']")).click();// Authorized By
+		Thread.sleep(1000);
+		driver.findElement(By.xpath("//li[normalize-space()='Admin (1)']")).click();// select Admin
+		Thread.sleep(2000);
+		driver.findElement(By.xpath("//input[contains(@id,'ddlreasoninvoicediscount_Input')]")).click();// Reason Box
+		Thread.sleep(1000);
+		driver.findElement(By.xpath("//li[normalize-space()='Order by MOU']")).click();// select Reason
+		Thread.sleep(2000);
+		// discount on only one Service.....................
+		List<WebElement> selectForDiscount = driver
+				.findElements(By.xpath("//input[contains(@id,'_chkCollectionSelectCheckBox')]"));
+		selectForDiscount.get(2).click();
+
+		// driver.findElement(By.xpath("(//input[contains(@id,'_chkCollectionSelectCheckBox')])[1]")).click();//
+		// CheckBox:Discount on All
+		Thread.sleep(100);
+		By discountPercentage = By.xpath("//input[contains(@id,'txtDiscountPercentage')]");
+		driver.findElement(discountPercentage).click();
+		Thread.sleep(1000);
+		driver.findElement(discountPercentage).sendKeys("5");
+		Thread.sleep(2000);
+		driver.findElement(By.xpath("//input[contains(@id,'btnApply')]")).click();// Apply Discount.
+		Thread.sleep(2000);
+
+		driver.findElement(By.xpath("//input[contains(@id,'btnProceed')]")).click();// Proceed Btn
+		driver.switchTo().defaultContent();// Swiched to default
+
+//...................................Payment Sub-Heading ....................................			
+		Thread.sleep(3000);
+
+		driver.findElement(By.xpath("//span[text()='Payment']")).click();// Payment sub-head
+		Thread.sleep(4000);
+
+		/*
+		 * WebElement amountBox =
+		 * driver.findElement(By.xpath("//input[contains(@id,'_txtAmount')]"));
+		 * amountBox.clear(); Thread.sleep(4000); amountBox.sendKeys("1000");
+		 * amountBox.sendKeys(Keys.TAB);
+		 * 
+		 * Thread.sleep(5000);
+		 */
+
+		js.executeScript("window.scrollBy(0, 500);");// Scrolling Down the Page
+
+		/*
+		 * By receivedBox = By.xpath("//input[contains(@id,'_txtReceived')]");
+		 * driver.findElement(receivedBox).clear(); Thread.sleep(1000);
+		 * driver.findElement(receivedBox).sendKeys("1000");
+		 * driver.findElement(receivedBox).sendKeys(Keys.TAB);
+		 */
+		Thread.sleep(4000);
+		By authorizedBy = By.xpath("//input[contains(@id,'_ddlAuthorizedBy_Input')]");
+		driver.findElement(authorizedBy).click();
+		driver.findElement(authorizedBy).sendKeys("Anami");
+		Thread.sleep(1000);
+		driver.findElement(By.xpath("//li[contains(normalize-space(),'Dr. Anamika')]")).click();
+		Thread.sleep(2000);
+
+		By narration = By.xpath("//textarea[contains(@id,'_txtRemarks')]");
+		driver.findElement(narration).sendKeys("Hi, This Is Ashok Kumar.");
+		Thread.sleep(1000);
+		Random random = new Random();
+		By panNum = By.xpath("//input[contains(@id,'_txtPANno')]");
+		driver.findElement(panNum).sendKeys("AKAK" + random.nextInt(11111, 99999));
+		Thread.sleep(3000);
+
+		WebElement saveBtn = driver.findElement(By.xpath("//input[contains(@id,'_btnSaveConfirm')]"));
+		js.executeScript("arguments[0].scrollIntoView(true);", saveBtn);
+		Thread.sleep(2000);
+		saveBtn.click();
+		Thread.sleep(3000);
+
+		driver.switchTo().frame("RadWindow1");
+		By password = By.xpath("//input[@id='txtPassword']");
+		driver.findElement(password).sendKeys("1");
+		Thread.sleep(1000);
+		driver.findElement(By.xpath("//input[@id='btnSave']")).click();// Ok Btn Clicking.
+		Thread.sleep(2000);
+	}
+}

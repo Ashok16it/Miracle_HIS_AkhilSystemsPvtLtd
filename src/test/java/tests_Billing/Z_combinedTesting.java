@@ -28,7 +28,7 @@ public class Z_combinedTesting extends BaseTest{
 	       rp.newRegistration();	
 	      Thread.sleep(1000);
 	   
-		}
+		}	
 		@Test(priority=2)	
 		public void appointment() throws InterruptedException {	
 	      A_Appointment_Login aal=new A_Appointment_Login(driver);

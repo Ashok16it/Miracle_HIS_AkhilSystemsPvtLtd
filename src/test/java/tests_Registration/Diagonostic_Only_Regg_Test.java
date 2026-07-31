@@ -20,4 +20,4 @@ public class Diagonostic_Only_Regg_Test extends BaseTest{
 	
 		
 }
-			
+					

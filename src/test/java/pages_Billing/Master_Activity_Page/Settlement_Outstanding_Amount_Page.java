@@ -36,11 +36,11 @@ public class Settlement_Outstanding_Amount_Page {
 
 		List<WebElement> selectLinks = driver.findElements(By.xpath("//a[text()='Select']"));
 
-		for (int i = 0; i < selectLinks.size(); i++) {
+		//for (int i = 0; i < selectLinks.size(); i++) {
 
 			// Re-locate elements because the page reloads after going back
 			selectLinks = driver.findElements(By.xpath("//a[text()='Select']"));
-			selectLinks.get(i).click();
+			selectLinks.get(0).click();
 
 			driver.switchTo().defaultContent();
 
@@ -48,22 +48,22 @@ public class Settlement_Outstanding_Amount_Page {
 			Thread.sleep(4000);
 
 			// Check if "No Record Found" exists
-			List<WebElement> noRecord = driver.findElements(By.xpath("//*[contains(text(),'No Record Found')]"));
+			//List<WebElement> noRecord = driver.findElements(By.xpath("//*[contains(text(),'No Record Found')]"));
 
-			if (!noRecord.isEmpty()) {
-				System.out.println("No record found. Going back...");
+			//if (!noRecord.isEmpty()) {
+			//	System.out.println("No record found. Going back...");
 
 				
-				Thread.sleep(2000);
-				driver.findElement(uhidSearch).click();
-				wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("RadWindowForNew"));// New Frame
-                Thread.sleep(2000);
+				//Thread.sleep(2000);
+				//driver.findElement(uhidSearch).click();
+				//wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("RadWindowForNew"));// New Frame
+               // Thread.sleep(2000);
 				
-				continue; // Go to next Select link	
-			}
+				//continue; // Go to next Select link	
+			//}
       
-			break; // Stop if you found a valid record
-		}
+			//break; // Stop if you found a valid record
+		//}
 
 		/*
 		 * List<WebElement> selectlinks =

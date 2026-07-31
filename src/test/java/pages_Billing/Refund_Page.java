@@ -38,7 +38,8 @@ public class Refund_Page {
 	 Thread.sleep(3000);	
 	 
 	 By amountToBeRefunded=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_txtAmountToRefund']");
-	//..............................................
+	 
+//..............................................
 	 String value=driver.findElement(amountToBeRefunded).getAttribute("value");
 	 double currentValue=Double.parseDouble(value);
 	 driver.findElement(amountToBeRefunded).clear();

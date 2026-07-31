@@ -31,9 +31,9 @@ public class Diagonostic_Only_Regist_Page {
 		Thread.sleep(1000);
 		By diagonosticOnlyHeading = By.xpath("//li[contains(normalize-space(),'Diagnostic Only')]");
 		driver.findElement(diagonosticOnlyHeading).click();
-        Thread.sleep(4000);
+        Thread.sleep(6000);
         
-
+        
     	By firstName=By.xpath("//input[contains(@id,'_txtFname')]");
     	wait.until(ExpectedConditions.elementToBeClickable(firstName));
     	Thread.sleep(1000);
@@ -123,7 +123,6 @@ public class Diagonostic_Only_Regist_Page {
     	Thread.sleep(1000);
     	driver.findElement(By.xpath("//li[contains(normalize-space(),'Anamika ( DOCTOR )')]")).click();// Selecting Provider
     	Thread.sleep(2000);
-    	
     	
     	// ...............Custom Field .........................................		
     	

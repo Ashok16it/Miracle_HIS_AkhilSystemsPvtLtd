@@ -3,12 +3,12 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="tests_Billing.OP_Billing_Test">
+      <class name="tests_Billing.Advance_Collections_Test.OPD_Advance_Partial_Test">
         <methods>
-          <include name="executeTest"/>
           <include name="setup"/>
+          <include name="advanceThroughDifferentModes"/>
         </methods>
-      </class> <!-- tests_Billing.OP_Billing_Test -->
+      </class> <!-- tests_Billing.Advance_Collections_Test.OPD_Advance_Partial_Test -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

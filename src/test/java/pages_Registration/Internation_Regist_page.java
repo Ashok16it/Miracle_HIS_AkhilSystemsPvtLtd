@@ -21,7 +21,7 @@ public class Internation_Regist_page {
 	}		
 	
 	public void international_Registration() throws InterruptedException {
-		Thread.sleep(2000);
+		Thread.sleep(2000);	
 		WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));	
 		By demographic=By.xpath("//span[text()='Demographics']");
 		driver.findElement(demographic).click();

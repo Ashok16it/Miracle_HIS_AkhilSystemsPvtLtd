@@ -22,7 +22,7 @@ public class Staff_Registration_Page {
 	}
 
 	public void fillTheForm() throws InterruptedException {
-
+		
 		Thread.sleep(2000);
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 		By demographic = By.xpath("//span[text()='Demographics']");

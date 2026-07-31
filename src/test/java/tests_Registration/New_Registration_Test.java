@@ -24,12 +24,13 @@ public class New_Registration_Test extends BaseTest{
 		
 		A_Registration_Login arl=new A_Registration_Login(driver);
 		arl.login_Registration(jsonData.get("userName").asText(),jsonData.get("password").asText());
-       for(int i=0; i<=5;i++){
+      
+		for(int i=0; i<=5;i++){
        New_Registration_Page rp=new New_Registration_Page(driver);
        rp.newRegistration();	
        Thread.sleep(1000);
        }
-	}
+	}	
 								
 }							
-		
+			

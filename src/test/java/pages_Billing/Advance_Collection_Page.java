@@ -49,7 +49,7 @@ public class Advance_Collection_Page {
 	wait.until(ExpectedConditions.alertIsPresent());
 	Thread.sleep(1000);
 	Alert alert=driver.switchTo().alert();
-	alert.accept();
+	alert.accept();	
 	Thread.sleep(2000);
 	By printPreview=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_btnPrintDetail']");
 	wait.until(ExpectedConditions.elementToBeClickable(printPreview));
