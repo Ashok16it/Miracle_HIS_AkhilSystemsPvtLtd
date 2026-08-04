@@ -23,7 +23,7 @@ import org.testng.Assert;
 		By workOrderCreatedText=By.xpath("//span[@id='ctl00_ContentPlaceHolder1_lblMessage']");	
 //.....................................................................................................
 		driver.findElement(department).sendKeys("ACADEMIC RESEARCH");
-		//driver.findElement(department).sendKeys(Keys.ENTER);
+		//driver.findElement(department).sendKeys(Keys.ENTER);	
 		Thread.sleep(1000);
 		
 		driver.findElement(rateBox).sendKeys("38");
@@ -56,13 +56,12 @@ import org.testng.Assert;
 		Assert.assertTrue(workOrder.contains("Work Order No"));
 		System.out.println("Work Order Created Successfully ");
 		WebElement printYes=driver.findElement(By.xpath("//input[@id='ctl00_ContentPlaceHolder1_btnYes']"));
-		printYes.click();
-		
+		printYes.click();	
 		Thread.sleep(3000);
 			
 		
 		 WebElement closePrint=driver.findElement(By.xpath("//a[@title='Close']"));
-		    closePrint.click();
+		 closePrint.click();
 		
 		
 		

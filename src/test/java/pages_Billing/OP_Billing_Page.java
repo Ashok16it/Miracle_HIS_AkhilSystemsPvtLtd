@@ -16,16 +16,17 @@ public class OP_Billing_Page {
 
 	WebDriver driver;
 
-	public OP_Billing_Page(WebDriver driver) {
-		this.driver = driver;
+	public OP_Billing_Page(WebDriver driver) {	
+		this.driver = driver;		
 	}
 
 	public void fillTheForm_OPBilling() throws InterruptedException {
 		Thread.sleep(2000);
 		By opBillingHead = By.xpath("(//a[contains(normalize-space(),'OP Billing')])[2]");
 		driver.findElement(opBillingHead).click();
+		Thread.sleep(2000);
 		
-		By UHIDLink = By.xpath("//a[@id='ctl00_ContentPlaceHolder1_lbtnSearchPatient']");	
+		By UHIDLink = By.xpath("//a[contains(@id,'_lbtnSearchPatient')]");	
 		driver.findElement(UHIDLink).click();
 
 		driver.switchTo().frame("RadWindow1");// Frame 1.	
@@ -41,7 +42,7 @@ public class OP_Billing_Page {
 		Thread.sleep(1000);
 
 		// .............................ADD Investigations  ...........
-		By addInvestigation = By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ibtnAddInvService']");
+		By addInvestigation = By.xpath("//input[contains(@id,'_ibtnAddInvService')]");
 		driver.findElement(addInvestigation).click();
 		// Wait for page load
 		wait.until(webDriver -> ((JavascriptExecutor) webDriver).executeScript("return document.readyState")
@@ -58,7 +59,7 @@ public class OP_Billing_Page {
 		  List<WebElement> servicesList=driver.findElements(By.xpath("//li[contains(@class,'rcbItem  rcbTemplate')]"));
 		  servicesList.get(i).click();
 		  Thread.sleep(2000);
-		  driver.findElement(By.xpath("//input[contains(@id,'ctl00_ContentPlaceHolder1_cmdAddtoGrid')]")).click();//Add Btn.
+		  driver.findElement(By.xpath("//input[contains(@id,'_cmdAddtoGrid')]")).click();//Add Btn.
 		  Thread.sleep(4000);
 		 }
 			/*
@@ -80,7 +81,7 @@ public class OP_Billing_Page {
 			 */
 	
 		//...................................
-		By proceed = By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ibtnSave']");
+		By proceed = By.xpath("//input[contains(@id,'_ibtnSave')]");
 		driver.findElement(proceed).click();
 		driver.switchTo().defaultContent();
 //....................Back To OP Invoice Page..................

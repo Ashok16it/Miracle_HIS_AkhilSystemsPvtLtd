@@ -21,7 +21,7 @@ public class A_Billing_Login {
 	By password = By.xpath("//input[@id='txtPassword']");
     //By loginBtn = By.xpath("//input[@id='btnLogin']");
 	By loginBtn = By.xpath("//input[@id='btnvalid']");
-
+	
 	By menuBtn = By.xpath("//span[contains(@class,'rspPaneTabText')]");
 	By billing= By.xpath("//a[contains(normalize-space(),'Billing')]");
 
@@ -32,7 +32,7 @@ public class A_Billing_Login {
 		driver.findElement(username).sendKeys(user);	
 		Thread.sleep(1000);
 		
-		driver.findElement(password).click();
+		driver.findElement(password).click();	
 		driver.findElement(password).sendKeys(pass);
 		Thread.sleep(1000);
 
@@ -43,7 +43,7 @@ public class A_Billing_Login {
 		jsL.executeScript("window.scrollBy(0,300)");
 		Thread.sleep(1000);
 		driver.findElement(loginBtn).click();
-//.................................Select Registration.........................................
+//.................................Select Billing.........................................
 
 		driver.findElement(menuBtn).click();
 		Thread.sleep(500);
@@ -52,11 +52,11 @@ public class A_Billing_Login {
 		Thread.sleep(500);
 	}
 public void menu_Billing() throws InterruptedException {
-	driver.findElement(menuBtn).click();
-	Thread.sleep(500);
-	wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(billing)));
-	driver.findElement(billing).click();
-	Thread.sleep(500);
+	Advance_Collection_Page adcp=new Advance_Collection_Page(driver);
+	adcp.fillTheForm();	
+	//......................... Refund....................
+	Refund_Page refP=new Refund_Page(driver);
+	refP.fillTheForm();	
 }
 	
 }

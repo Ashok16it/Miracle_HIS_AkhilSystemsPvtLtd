@@ -19,7 +19,7 @@ public class Purchase_Order_Page {
 
 	public Purchase_Order_Page(WebDriver driver) {
 		this.driver = driver;
-	}
+	}	
 
 	public void fillTheForm() throws InterruptedException {
 		Thread.sleep(1000);

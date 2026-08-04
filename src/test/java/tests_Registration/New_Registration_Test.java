@@ -31,6 +31,6 @@ public class New_Registration_Test extends BaseTest{
        Thread.sleep(1000);
        }
 	}	
-								
+									
 }							
-			
+				

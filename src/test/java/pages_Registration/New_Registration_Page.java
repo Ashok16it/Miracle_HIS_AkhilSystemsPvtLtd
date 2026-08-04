@@ -24,7 +24,7 @@ public class New_Registration_Page {
 public void newRegistration() throws InterruptedException {
 	Thread.sleep(2000);
 	WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));	
-	By demographic=By.xpath("//span[text()='Demographics']");	
+	By demographic=By.xpath("//span[text()='Demographics']");		
 	driver.findElement(demographic).click();	
 	
 	By firstName=By.xpath("//input[contains(@id,'_txtFname')]");
@@ -98,7 +98,7 @@ public void newRegistration() throws InterruptedException {
 	 
 	 By selectArea=By.xpath("(//li[contains(normalize-space(),'Ahmedabad')])[1]"); 
 	 driver.findElement(selectArea).click();
-	  Thread.sleep(2000);
+	  Thread.sleep(3000);
 //.............................................................................
 	
 	 // To  scroll Down The Page.......................

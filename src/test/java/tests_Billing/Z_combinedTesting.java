@@ -26,7 +26,7 @@ public class Z_combinedTesting extends BaseTest{
 
 	       New_Registration_Page rp=new New_Registration_Page(driver);
 	       rp.newRegistration();	
-	      Thread.sleep(1000);
+	      Thread.sleep(1000);	
 	   
 		}	
 		@Test(priority=2)	

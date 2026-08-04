@@ -23,7 +23,7 @@ public class Advance_Collection_Page {
 	By binocular=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ibtnFind']");
 	driver.findElement(binocular).click();	
 	Thread.sleep(2000);
-	driver.switchTo().frame("RadWindow1");
+	driver.switchTo().frame("RadWindow1");	
 	WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
 	By selectLink=By.xpath("(//a[contains(normalize-space(),'Select')])[1]");
 	wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(selectLink));

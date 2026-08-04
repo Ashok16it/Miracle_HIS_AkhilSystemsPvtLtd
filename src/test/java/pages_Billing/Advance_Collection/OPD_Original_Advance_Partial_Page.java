@@ -13,7 +13,7 @@ public class OPD_Original_Advance_Partial_Page {
 
 	WebDriver driver;
 	
-	public OPD_Original_Advance_Partial_Page(WebDriver driver){
+	public OPD_Original_Advance_Partial_Page(WebDriver driver){	
 		this.driver=driver;
 	}
 

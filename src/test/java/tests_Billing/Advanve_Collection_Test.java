@@ -20,4 +20,4 @@ public class Advanve_Collection_Test extends BaseTest {
 	Refund_Page refP=new Refund_Page(driver);
 	refP.fillTheForm();	
 }
-}						
+}							

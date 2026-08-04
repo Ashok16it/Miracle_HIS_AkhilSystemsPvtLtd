@@ -29,7 +29,7 @@ public class Z_Combined_Tests_Purchase extends BaseTest {
 		pr.purchase_Order();
 		
 	    Purchase_Order_Page pop=new Purchase_Order_Page(driver);
-	    pop.fillTheForm();
+	    pop.fillTheForm();	
 	}	
 	
 	@Test(priority=2)

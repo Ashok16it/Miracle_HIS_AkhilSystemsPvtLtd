@@ -15,10 +15,10 @@ public class A_Registration_Login {
 
 	WebDriver driver;
 	
-	public A_Registration_Login(WebDriver driver) {
+	public A_Registration_Login(WebDriver driver) {	
 		this.driver = driver;
 	}
-
+	
 	By username = By.xpath("//input[@id='txtUserID']");
 	By password = By.xpath("//input[@id='txtPassword']");
 	// By loginBtn = By.xpath("//input[@id='btnLogin']");

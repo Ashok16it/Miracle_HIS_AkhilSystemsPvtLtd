@@ -21,4 +21,4 @@ public class Bed_Details_Test extends BaseTest{
 	}
 	
 }
-		
+			
