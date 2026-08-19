@@ -26,7 +26,7 @@ public void newRegistration() throws InterruptedException {
 	WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));	
 	By demographic=By.xpath("//span[text()='Demographics']");		
 	driver.findElement(demographic).click();	
-	
+		
 	By firstName=By.xpath("//input[contains(@id,'_txtFname')]");
 	wait.until(ExpectedConditions.elementToBeClickable(firstName));
 	Thread.sleep(1000);
@@ -91,18 +91,22 @@ public void newRegistration() throws InterruptedException {
     Thread.sleep(1000);
     pan.sendKeys(Keys.TAB);
 	Thread.sleep(3000);
-	 
+	
+	 try {
 	 By areaBox=By.xpath("//input[contains(@id,'_ddlCityArea_Input')]");	
 	 driver.findElement(areaBox).click();
      Thread.sleep(1000);
 	 
 	 By selectArea=By.xpath("(//li[contains(normalize-space(),'Ahmedabad')])[1]"); 
 	 driver.findElement(selectArea).click();
-	  Thread.sleep(3000);
+	 
+	 }
+	 finally {
+		 Thread.sleep(4000);
 //.............................................................................
 	
 	 // To  scroll Down The Page.......................
-    WebElement vipNarration = driver.findElement(By.xpath("//input[contains(@id,'_chkVIP')]"));
+    WebElement vipNarration = driver.findElement(By.xpath("//input[contains(@id,'_chkVIP')]"));	
     js.executeScript("arguments[0].scrollIntoView(true);", vipNarration);
 	Thread.sleep(1000);	
 	vipNarration.click();
@@ -110,10 +114,10 @@ public void newRegistration() throws InterruptedException {
 	WebElement handleWithCare=driver.findElement(By.xpath("//input[contains(@id,'_ChkHWC')]"));
 	handleWithCare.click();	
 	Thread.sleep(2000);
-	
+	 }
 	// ...............Custom Field .........................................		
-	
-	By customBtn=By.xpath("//span[text()='Custom Fields']");
+	 
+	By customBtn=By.xpath("//span[text()='Custom Fields']");	
 	driver.findElement(customBtn).click();
 	
 	WebElement idBox=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("(//input[contains(@id,'_txtT')])[1]")));
@@ -151,7 +155,6 @@ public void newRegistration() throws InterruptedException {
 	driver.findElement(cancelBtn).click();	
 	//...................... The  End of Registration Page........................................
 	
-	
-}
+	}	
 	
 }	

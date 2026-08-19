@@ -17,8 +17,7 @@ public class W_Update_Registration_Test extends BaseTest{
 		
 	W_Update_Registration_Page urp=new W_Update_Registration_Page(driver);
 	urp.updateRegistration();
-	 
- }
+	 }
  
 }
 					

@@ -10,6 +10,7 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.asserts.SoftAssert;
 
@@ -121,11 +122,16 @@ public class Staff_Dependent_Regist_Page {
 		driver.findElement(empID).sendKeys("XYZ123");	
 		Thread.sleep(2000);
 
-		By relation = By.xpath("//select[contains(@id,'_ddlKinRelation')]");
-		driver.findElement(relation).click();
+		//By relation = By.xpath("//select[contains(@id,'_ddlKinRelation')]");
+		//driver.findElement(relation).click();
 		Thread.sleep(1000);
-		By selectRelation = By.xpath("//option[text()='FATHER']");
-		driver.findElement(selectRelation).click();
+		WebElement relatn=driver.findElement(By.xpath("//select[contains(@id,'_ddlKinRelation')]"));
+		Select select=new Select(relatn);
+		select.selectByValue("3");
+		
+		//By selectRelation = By.xpath("//option[text()='BROTHER']");
+	
+		//driver.findElement(selectRelation).click();
 		Thread.sleep(2000);
 		
 	// Custom Field 
@@ -158,12 +164,15 @@ public class Staff_Dependent_Regist_Page {
 		softAssert.assertTrue(savedText.contains("Saved"));
 		System.out.println("Thank You");
 		Thread.sleep(3000);
-		// By printBtn=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_btnprint']");
-		// driver.findElement(printBtn).click();
-		// Thread.sleep(3000);
-
-		By cancelBtn = By.xpath("//a[@id='ctl00_ContentPlaceHolder1_btnCancel']");
-		driver.findElement(cancelBtn).click();
+		By printBtn=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_btnprint']");
+		driver.findElement(printBtn).click();
+		Thread.sleep(5000);
+		By closePrint=By.xpath("//a[@title='Close']");
+		driver.findElement(closePrint).click();
+		Thread.sleep(1000);
+		
+		By cancelBtn=By.xpath("//a[@id='ctl00_ContentPlaceHolder1_btnCancel']");
+		driver.findElement(cancelBtn).click();	
 		// ...................... For Appointment ................. Ditrectl
 
 	}

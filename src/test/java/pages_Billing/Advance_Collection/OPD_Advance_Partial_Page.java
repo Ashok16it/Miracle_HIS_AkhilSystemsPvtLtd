@@ -18,7 +18,7 @@ public class OPD_Advance_Partial_Page {
 	public OPD_Advance_Partial_Page(WebDriver driver) {
 		this.driver = driver;
 	}
-
+	
 	public void advanceThroughDifferentMode() throws InterruptedException {
 
 		Thread.sleep(2000);
@@ -83,15 +83,7 @@ public class OPD_Advance_Partial_Page {
 			Select selectBank = new Select(Bank);	
 			selectBank.selectByIndex(1);
 			Thread.sleep(3000);
-			// ...........Beneficiary Name................................
-
-			String xpathBeneficiary = "//select[contains(@id,'" + i + "_ddlClientBankName')]";
-			WebElement Beneficiary = driver.findElement(By.xpath(xpathBeneficiary));
-            Beneficiary.click();
-            Thread.sleep(1000);
-			Select selectBeneficiary = new Select(Beneficiary);
-			selectBank.selectByIndex(1);
-			Thread.sleep(2000);
+			
 			// ................ Reference Name.......................................
 			String xpathReference = "//input[contains(@id,'" + i + "_txtChequeNo')]";
 			WebElement reference = driver.findElement(By.xpath(xpathReference));
@@ -111,12 +103,21 @@ public class OPD_Advance_Partial_Page {
 			Thread.sleep(4000);
 
 		}
+		
+		// ...........Beneficiary Name................................
+
+		
+		
+		
+		
+		
+		
 
 		Thread.sleep(4000);
 
 		// ................................ Remaining amount By Cash Automatically...........
 
-		By saveBtn = By.xpath("//input[@id='ctl00_ContentPlaceHolder1_btnSave']");
+		By saveBtn = By.xpath("//input[contains(@id,'_btnSave')]");
 		driver.findElement(saveBtn).click();
 		wait.until(ExpectedConditions.alertIsPresent());
 		Thread.sleep(1000);	

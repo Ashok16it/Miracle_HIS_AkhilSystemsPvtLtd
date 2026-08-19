@@ -18,7 +18,7 @@ public class Raise_PO_GRN_IPissue_Page {
 		By supplierBox=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ddlSupplier_Input']");
 		driver.findElement(supplierBox).click();
 		Thread.sleep(1000);
-		driver.findElement(supplierBox).sendKeys("Elements");
+		driver.findElement(supplierBox).sendKeys("Elements");	
 		Thread.sleep(1000);
 		
 		By referesh=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_btnRefresh']");

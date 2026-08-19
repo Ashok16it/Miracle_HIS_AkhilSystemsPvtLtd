@@ -22,7 +22,7 @@ public class ScreenshotUtil {
 		File folder = new File(folderPath);
 
 		if (!folder.exists()) {
-			folder.mkdir();
+			folder.mkdir();	
 		}	
 
 		String screenshotPath = folderPath + testName + "_" + timeStamp + ".png";

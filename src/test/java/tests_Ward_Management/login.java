@@ -20,7 +20,7 @@ public void acknowledgePatient() throws InterruptedException {
 	    if (status.equalsIgnoreCase("Open")) {
 	        row.findElement(By.xpath(".//span[contains(@id,'_lblPatientName')]")).click();
 	        break; // first Open row only
-	    }
+	   }
 	}
 	
 	Thread.sleep(3000);

@@ -49,11 +49,12 @@ public class Purchase_Order_Page {
 		Thread.sleep(1000);
 		el.click();
 		el.clear();
-		Thread.sleep(1000);
+		Thread.sleep(1000);	
 		el.sendKeys("dolo");
-		
+		Thread.sleep(2000);
 //..........................................................	
-		By itemSelect = By.xpath("//*[contains(text(),' DOLO, 1250MG+0.25MCG+45MG, TABL, ABBO')]");
+		
+		By itemSelect = By.xpath("//li[@title='DOLO 250mg/5ml SYRUP 1x60ml MICRO LABS LTD.']");
 		 wait.until(ExpectedConditions.visibilityOf(driver.findElement(itemSelect)));
 		 Thread.sleep(500);
 		 Actions action=new Actions(driver);

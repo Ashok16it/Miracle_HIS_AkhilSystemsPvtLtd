@@ -14,10 +14,10 @@ import pages_Registration.A_Registration_Login;
 import pages_Registration.New_Registration_Page;
 import pages_Ward_Management.A_Login_Ward.A_Login_WardManagement_Page;
 import pages_Ward_Management.Ward_Details.Acknowledge_Patient_Page;
-
+	
 public class Z_combinedTesting extends BaseTest{	
 
-	@Test(priority=1)	
+	@Test(priority=1)			
 	public void registration_of_Patient() throws InterruptedException {
 
 			
@@ -37,7 +37,7 @@ public class Z_combinedTesting extends BaseTest{
 	      Appointment_UHID_Page apage=new  Appointment_UHID_Page(driver)	;	
 	      apage.appointmentWith_UHID();
 	      	
-		}
+		}	
 		
 	    @Test(priority=3)
 	    public void advance_collection() throws InterruptedException {
@@ -60,7 +60,7 @@ public class Z_combinedTesting extends BaseTest{
 			OP_Billing_Page opbp=new OP_Billing_Page(driver);
 			opbp.fillTheForm_OPBilling();
 		}
-		@Test(priority=5)
+		@Test(priority=5) 
 		public void ip_Billing() throws InterruptedException {
 			A_Billing_Login abl=new A_Billing_Login(driver);
 			abl.menu_Billing();	

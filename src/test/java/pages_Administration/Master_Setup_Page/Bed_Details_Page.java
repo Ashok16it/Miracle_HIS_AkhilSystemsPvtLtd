@@ -29,21 +29,21 @@ public void create_New_Bed() throws InterruptedException{
 	By bedDtails=By.xpath("//span[contains(normalize-space(),'Bed Details')]");
 	driver.findElement(bedDtails).click();
 		
-	for(int i=0;i<=5;i++) {
+	for(int i=0;i<=10;i++) {
 	By wardName=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ddlwardname_Input']");
 	wait.until(ExpectedConditions.visibilityOfElementLocated(wardName));	
 	driver.findElement(wardName).click();
 	Thread.sleep(1000);
-	By selectWard=By.xpath("//li[contains(normalize-space(),'Automation_Created_Ward')]");
+	By selectWard=By.xpath("//li[contains(normalize-space(),'Mr.Ashok')]");
 	driver.findElement(selectWard).click();
 	Thread.sleep(1000);
-	By wardStation =By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ddlWardStation_Input']");
+	By wardStation =By.xpath("//input[contains(@id,'_ddlWardStation_Input')]");
 	driver.findElement(wardStation).click();
 	Thread.sleep(1000);
-	By selectStation=By.xpath("//li[text()='AK_Automatio']");
+	By selectStation=By.xpath("//li[contains(normalize-space(),'Mr.Ashok_Ward')]");
 	driver.findElement(selectStation).click();
 	Thread.sleep(1000);
-	By bedCategory=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ddlBedcategory_Input']");
+	By bedCategory=By.xpath("//input[contains(@id,'_ddlBedcategory_Input')]");
 	driver.findElement(bedCategory).click();
 	Thread.sleep(1000);
 	By selectBedCategory =By.xpath("//li[text()='DELUXE']");
@@ -51,7 +51,7 @@ public void create_New_Bed() throws InterruptedException{
 	Thread.sleep(1000);
 	
 	Random random=new Random();	
-	int num=random.nextInt(100,999);
+	int num=random.nextInt(1000,9999);
 	By bedNumber=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_txtBedno']");
 	driver.findElement(bedNumber).sendKeys("AK_AutoX"+String.valueOf(num));
 	Thread.sleep(1000);
@@ -65,8 +65,7 @@ public void create_New_Bed() throws InterruptedException{
 	driver.findElement(saveBtn).click();
     Thread.sleep(4000);
 	
-}}
-	
-	
+  }
+}
 	
 }

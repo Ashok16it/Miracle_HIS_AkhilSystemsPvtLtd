@@ -14,17 +14,17 @@ public class Refund_Page {
 	
 	WebDriver driver;
 	public Refund_Page(WebDriver driver) {
-		this.driver=driver;
+		this.driver=driver;	
 	}
 	public void fillTheForm() throws InterruptedException {
-		Thread.sleep(2000);
+		Thread.sleep(4000);
      By refund=By.xpath("(//span[contains(normalize-space(),'Refund')])[1]");
 	 driver.findElement(refund).click();
 	 Thread.sleep(2000);
 	 By refundForArrow=By.xpath("//a[@id='ctl00_ContentPlaceHolder1_ddlRefundType_Arrow']");
 	 driver.findElement(refundForArrow).click();
-	 Thread.sleep(1000);
-	 By selectAdvance=By.xpath("//li[contains(text(),'Advance')]");
+	 Thread.sleep(1000);	
+	 By selectAdvance=By.xpath("//li[contains(text(),'Advance')]");	
 	 driver.findElement(selectAdvance).click();
 	 Thread.sleep(2000);
 	 WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -43,7 +43,9 @@ public class Refund_Page {
 	 String value=driver.findElement(amountToBeRefunded).getAttribute("value");
 	 double currentValue=Double.parseDouble(value);
 	 driver.findElement(amountToBeRefunded).clear();
-	 driver.findElement(amountToBeRefunded).sendKeys(String.valueOf(currentValue/2));
+	// driver.findElement(amountToBeRefunded).sendKeys(String.valueOf(currentValue/2));
+	 driver.findElement(amountToBeRefunded).sendKeys("3000");
+	 
 	//....................................................................
 	 
 	 Thread.sleep(2000);
@@ -64,10 +66,9 @@ public class Refund_Page {
 	 driver.findElement(printBtn).click();
 	 Thread.sleep(1000);
 	 wait.until(ExpectedConditions.alertIsPresent());
-	 Thread.sleep(1000);
+	 Thread.sleep(1000);	
 	 Alert alert=driver.switchTo().alert();
 	 alert.accept();
-	System.out.println("Thank You. Refund has been Processed");
-	 
+	System.out.println("Thank You. Refund has been Processed");	 
 }
-	}
+ }

@@ -16,6 +16,5 @@ public class Staff_Registration_Test extends BaseTest{
        Staff_Registration_Page rsp=new Staff_Registration_Page(driver);
        rsp.fillTheForm();
       Thread.sleep(1000);
-    
-}
+    }
 }									

@@ -18,7 +18,6 @@ public class OPD_Advance_Partial_Test extends BaseTest {
    
 	OPD_Advance_Partial_Page opdap=new OPD_Advance_Partial_Page(driver);
     opdap.advanceThroughDifferentMode();
-}
-	
+ }	
 }	
 				

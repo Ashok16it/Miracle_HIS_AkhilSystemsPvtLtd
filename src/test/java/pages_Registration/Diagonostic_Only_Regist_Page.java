@@ -76,7 +76,7 @@ public class Diagonostic_Only_Regist_Page {
     	By identitySelect=By.xpath("//li[contains(normalize-space(),'LICENSE NO')]");
     	driver.findElement(identitySelect).click();
     	Thread.sleep(3000);
-        String idNum=String.valueOf(random.nextInt(20000,99999));	
+        String idNum=String.valueOf(random.nextInt(20000,99999));		
     		
     	
     	By identityNum=By.xpath("//input[contains(@id,'_txtIdentityNumber')]");
@@ -119,9 +119,9 @@ public class Diagonostic_Only_Regist_Page {
     	Thread.sleep(2000);
     	
     	By provider=By.xpath("//input[contains(@id,'_ddlRenderingProvider_Input')]");
-    	driver.findElement(provider).click();
+    	//driver.findElement(provider).click();
     	Thread.sleep(1000);
-    	driver.findElement(By.xpath("//li[contains(normalize-space(),'Anamika ( DOCTOR )')]")).click();// Selecting Provider
+    	//driver.findElement(By.xpath("//li[contains(normalize-space(),'Anamika ( DOCTOR )')]")).click();// Selecting Provider
     	Thread.sleep(2000);
     	
     	// ...............Custom Field .........................................		

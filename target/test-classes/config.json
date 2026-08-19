@@ -1,6 +1,7 @@
 {
-	"baseUrl":"http://10.0.8.169:600/LoginNova.aspx",
-	"userName":"Admin",
-	"password":"1"
-	
+
+		"baseUrl":"http://10.0.8.169:600/LoginNova.aspx",
+		"userName":"Admin",
+		"password":"1"
+				
 }

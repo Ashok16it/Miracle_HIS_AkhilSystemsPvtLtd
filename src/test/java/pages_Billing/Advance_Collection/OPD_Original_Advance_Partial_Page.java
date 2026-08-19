@@ -24,7 +24,7 @@ public class OPD_Original_Advance_Partial_Page {
 			driver.findElement(advanceCollectionHead).click();
 			Thread.sleep(2000); 
 			By binocular=By.xpath("//input[@id='ctl00_ContentPlaceHolder1_ibtnFind']");
-			driver.findElement(binocular).click();	
+			driver.findElement(binocular).click();		
 			Thread.sleep(2000);
 			driver.switchTo().frame("RadWindow1");
 			WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));

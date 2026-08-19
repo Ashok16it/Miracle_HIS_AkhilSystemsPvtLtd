@@ -12,7 +12,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 public class A_ATD_Login {
   WebDriver driver;
   public A_ATD_Login(WebDriver driver) {
-	  this.driver=driver;
+	  this.driver=driver;	
   }
 
 	By username = By.xpath("//input[@id='txtUserID']");

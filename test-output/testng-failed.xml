@@ -3,13 +3,12 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="tests_Inventory.Requisition_And_Approval_Test.Z_singleRun_Requisition_And_Approval">
+      <class name="tests_Administration.Master_Setup_Test.Bed_Details_Test">
         <methods>
-          <include name="PO_Requisition_And_Approval"/>
-          <include name="Department_Requisition_Test"/>
           <include name="setup"/>
+          <include name="create_Bed_Test"/>
         </methods>
-      </class> <!-- tests_Inventory.Requisition_And_Approval_Test.Z_singleRun_Requisition_And_Approval -->
+      </class> <!-- tests_Administration.Master_Setup_Test.Bed_Details_Test -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

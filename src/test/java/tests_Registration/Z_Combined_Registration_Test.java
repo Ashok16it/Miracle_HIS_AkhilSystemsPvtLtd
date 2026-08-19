@@ -27,7 +27,7 @@ public class Z_Combined_Registration_Test extends BaseTest{
        Thread.sleep(1000);
 	}
 			
-	@Test(priority=2)	
+	@Test(priority=2)		
 	public void newBorn_registration() throws InterruptedException {
 		
 		New_Born_Regist_Page nbr=new New_Born_Regist_Page(driver);

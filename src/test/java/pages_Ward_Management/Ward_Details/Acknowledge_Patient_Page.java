@@ -29,6 +29,6 @@ public class Acknowledge_Patient_Page {
 	                   break; // first Open row only
 		    }
 		}
-	}
+	}	
 	
 }

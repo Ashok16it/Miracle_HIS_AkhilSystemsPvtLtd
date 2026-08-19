@@ -42,9 +42,15 @@ import org.testng.Assert;
 		//driver.findElement(supplierBox).sendKeys(Keys.ENTER);
 		Thread.sleep(1000);
 		
+		By discountPerUnit=By.xpath("//input[contains(@id,'_Txtdiscount')]");
+		driver.findElement(discountPerUnit).sendKeys("100");
+		
+		Thread.sleep(2000);
+		
 		driver.findElement(descriptionBox).sendKeys("Testing Work Order workFlow ");
 		//driver.findElement(descriptionBox).sendKeys(Keys.ENTER);
 		Thread.sleep(1000);
+		
 		
 		driver.findElement(addDescriptionBtn).click();
 		Thread.sleep(4000);
@@ -62,9 +68,6 @@ import org.testng.Assert;
 		
 		 WebElement closePrint=driver.findElement(By.xpath("//a[@title='Close']"));
 		 closePrint.click();
-		
-		
-		
-			
+					
  }
 }

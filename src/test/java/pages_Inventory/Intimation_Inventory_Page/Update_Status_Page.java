@@ -14,7 +14,7 @@ public class Update_Status_Page {
 	WebDriver driver;
 
 	public Update_Status_Page(WebDriver driver) {
-		this.driver = driver;
+		this.driver = driver;	
 	}
 
 	By intimationHeading = By.xpath("//span[text()='Intimation']");

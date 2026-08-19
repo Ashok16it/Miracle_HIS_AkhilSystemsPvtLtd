@@ -11,7 +11,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class Bed_Status_Page {
 
-	WebDriver driver;
+	WebDriver driver;	
 	public Bed_Status_Page(WebDriver driver) {	
 		this.driver=driver;
 	}
@@ -22,7 +22,7 @@ public class Bed_Status_Page {
 	  driver.findElement(bedStatus);
 	  
 	  Thread.sleep(2000);
-	  By vacantBed=By.xpath("//a[@id='ctl00_ContentPlaceHolder1_lblVaccant']");
+	  By vacantBed=By.xpath("//a[contains(@id,'_lblVaccant')]");
 	  driver.findElement(vacantBed).click();
 	  Thread.sleep(9000);	
 	  List<WebElement> beds=driver.findElements(By.xpath("//span[contains(text(),'AK_AutoX')]"));
@@ -37,7 +37,7 @@ public class Bed_Status_Page {
 	//....................... next Page.........................................
 	  
 	  driver.switchTo().frame("RadWindowForNew");
-	  By UHID=By.xpath("//a[@id='ctl00_ContentPlaceHolder1_lbtnSearchPatient']");
+	  By UHID=By.xpath("//a[contains(@id,'_lbtnSearchPatient')]");
 	  driver.findElement(UHID).click();
 	  
 	  

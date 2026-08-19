@@ -16,8 +16,8 @@ public class OP_Billing_Page {
 
 	WebDriver driver;
 
-	public OP_Billing_Page(WebDriver driver) {	
-		this.driver = driver;		
+	public OP_Billing_Page(WebDriver driver) {
+		this.driver = driver;
 	}
 
 	public void fillTheForm_OPBilling() throws InterruptedException {
@@ -40,6 +40,8 @@ public class OP_Billing_Page {
 																				// system.
 		wait.until(d -> !d.findElement(patientName).getText().trim().isEmpty());
 		Thread.sleep(1000);
+		
+		JavascriptExecutor js = (JavascriptExecutor) driver;
 
 		// .............................ADD Investigations  ...........
 		By addInvestigation = By.xpath("//input[contains(@id,'_ibtnAddInvService')]");
@@ -51,6 +53,7 @@ public class OP_Billing_Page {
 		// Switch to frame when it is available
 		wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("RadWindow1")); // Frame1
 		
+		try {
 		//.....................InvestigationAddition Through Search...................
 		 for(int i=3;i<=5;i++) {
 		  driver.findElement(By.xpath("//input[contains(@id,'_ddlService_Input')]")).sendKeys("%%%");//Service Box
@@ -83,20 +86,23 @@ public class OP_Billing_Page {
 		//...................................
 		By proceed = By.xpath("//input[contains(@id,'_ibtnSave')]");
 		driver.findElement(proceed).click();
-		driver.switchTo().defaultContent();
+		
 //....................Back To OP Invoice Page..................
 		wait.until(webDriver -> ((JavascriptExecutor) webDriver).executeScript("return document.readyState")
 				.equals("complete"));
 		Thread.sleep(5000);
 //................... Add Doctor consultations Visit.........................	
-		
-		  driver.findElement(By.xpath("//input[contains(@id,'_ibtnAddVisitService')]"))
-		  .click(); // Add consultation // Button
-		  
+		}
+		finally {
+			Thread.sleep(3000);
+		 driver.switchTo().defaultContent();
+		  driver.findElement(By.xpath("//input[contains(@id,'_ibtnAddVisitService')]")).click(); // Add consultation // Button
+		}  
 		  wait.until(webDriver -> ((JavascriptExecutor)
 		  webDriver).executeScript("return document.readyState") .equals("complete"));
 		  Thread.sleep(3000); driver.switchTo().frame("RadWindow1");
-		  
+		 
+		  try {
 		  driver.findElement(By.xpath("//input[contains(@id,'cmbDoctor_Input')]")).click();// Provide Box 
 		  Thread.sleep(1000);
 		  
@@ -107,13 +113,16 @@ public class OP_Billing_Page {
 		  Thread.sleep(4000);
 		  driver.findElement(By.xpath("//input[@id='ibtnSave']")).click();// Proceed Button.
 		  driver.switchTo().defaultContent(); Thread.sleep(5000) ;
-		 
+		  }
+		  finally {
 //................... Add surgery..............................
 		  
 		By addSurgery = By.xpath("//input[contains(@id,'_ibtnAddSurgeryService')]");	
 		driver.findElement(addSurgery).click();
 		Thread.sleep(3000);
+		  }
 //.......................surgery Page.................................
+		try {
 		driver.switchTo().frame("RadWindow1");
 		By departmentBox = By.xpath("//input[@id='radCmbDepartment_Input']");
 		driver.findElement(departmentBox).click();
@@ -162,7 +171,7 @@ public class OP_Billing_Page {
 		By calculateCharges = By.xpath("//input[@id='BtnCalculateCharges']");
 		driver.findElement(calculateCharges).click();
 		Thread.sleep(2000);
-		JavascriptExecutor js = (JavascriptExecutor) driver;
+		
 
 		js.executeScript("window.scrollBy(0,500);"); // Scrolling down 500 pixels
 		Thread.sleep(1000);
@@ -175,7 +184,7 @@ public class OP_Billing_Page {
 		By selectResourceName = By.xpath("//li[contains(normalize-space(),'Dr. DOCTOR5378 (Urology)')]");
 		driver.findElement(selectResourceName).click();
 		Thread.sleep(2000);
-
+		
 		driver.findElement(By.xpath("(//input[contains(@id,'_ibtnDelete')])[4]")).click();// delete Element
 		Thread.sleep(3000);
 
@@ -184,7 +193,8 @@ public class OP_Billing_Page {
 
 		By saveBtnSurgery = By.xpath("//input[@id='btnProceed']");
 		driver.findElement(saveBtnSurgery).click();
-
+		}
+		finally {
 //.............................Apply Discount...................................	
 		driver.switchTo().defaultContent(); // Default Frame
 		By addDiscountIcon = By.xpath("//input[contains(@id,'_ibtnAddDisc')]");// Add Discount
@@ -192,6 +202,8 @@ public class OP_Billing_Page {
 		Thread.sleep(5000);
 		driver.findElement(addDiscountIcon).click();
 		Thread.sleep(3000);
+		}
+		
 		driver.switchTo().frame("RadWindow1"); // Frame Changed
 		driver.findElement(By.xpath("//input[@id='ddlAuthorisedBy_Input']")).click();// Authorized By
 		Thread.sleep(1000);

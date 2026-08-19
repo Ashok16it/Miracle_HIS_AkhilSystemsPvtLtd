@@ -16,7 +16,6 @@ public class IP_Billing_Test extends BaseTest{
 		
 		IP_Billing_Page ipbp=new IP_Billing_Page(driver);
 		ipbp.fillTheForm_IPBilling();
-	}
-
+  }
 }
 						

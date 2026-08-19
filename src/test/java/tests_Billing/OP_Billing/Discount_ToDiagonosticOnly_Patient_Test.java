@@ -11,7 +11,6 @@ import pages_Registration.Diagonostic_Only_Regist_Page;
 	
 public class Discount_ToDiagonosticOnly_Patient_Test extends BaseTest {
 
-
 	@Test
     public void discountToDiagonosticOnlyPatient() throws InterruptedException {
     	// Registration Of Diagonostic Only Patient....................
@@ -25,8 +24,6 @@ public class Discount_ToDiagonosticOnly_Patient_Test extends BaseTest {
     	blp.menu_Billing();
     	//.................. OP Billing Page: For Investigation Service Only: Execution................
     	For_InvestigationsOnly_Page fipo=new For_InvestigationsOnly_Page(driver);
-    	fipo.addInvestigations();
-    	
-    }
-				
+    	fipo.addInvestigations();   	
+    }				
 }
